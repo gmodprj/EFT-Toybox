@@ -2,6 +2,8 @@
 
 **2026-12-29 KST · EFT 0.16.9.5.40743 · SPT 4.1.6 유지 · 12월 30일 실사용 33개 반영**
 
+**[기존판 4개 유지 사유와 해결안](#held416)** · [상인 편집](#held-b08) · [방어구 표시](#held-c13) · [뇌진탕](#held-b02) · [지도 확장](#held-b04)
+
 [실행 기록과 37개 배포본 비교](audit/2026-12-29-spt-4.1.6-run.md) · 기준 백업·시험본 SHA-256 일치 · 배포본 37/37개 확보
 
 **[13단계 작업 순서](#workflow37) · [공통 검증 6개](#checks37) · [37개 모드별 체크리스트](#tasks37) · [최종 확인](#finish37)**
@@ -216,7 +218,7 @@
 #### 11단계 · 방어구와 외형
 
 - [ ] **32 · C13 Armor Tweaks and Additions 1.1.0** (빌드 16237)<br>
-  결속 복귀점, ArmorHealthReadout 제거 영향 수용 여부 → 내구 표시가 사라지는 변경과 한글 누락을 구분한다. 장착·수리·탈착 후 방어판과 내구를 대조한다. 필요한 표시를 유지하지 못하면 보류한다.
+  결속 복귀점, ArmorHealthReadout 제거 영향 수용 여부 → 부위별 방어력 합계가 사라지는 변경과 한글 누락을 구분한다. 장착·수리·탈착 후 방어판과 내구를 대조한다. 필요한 표시를 유지하지 못하면 보류한다.
 - [ ] **33 · C16 GF2 Skin Pack 1.2.5** (빌드 16224)<br>
   #1277 게임 1.0.8·서버 1.1.0과 #2310 3.0.7 조합 확인 → 기존 머리와 의상을 저장·재접속해 같은 외형이 남는지 확인한다. 신규 캐릭터명·의상명의 원문 노출과 잘못된 ID를 기록한다.
 
@@ -247,6 +249,69 @@
 - [ ] CSV의 **미실시 + 진행 중 + 통과 + 보류 + 실패 = 37건**이며 체크된 항목 수와 통과 건수가 같다. 통과 조합의 버전·빌드·설정 차이·한글 화면·로그·복귀점을 기록했다. **실사용 적용은 별도의 지시로 진행했으며 전체 조합 시험은 보류했다.**
 
 [단계별 순서표로 돌아가기](#steps37) · [기존 충돌 점검표](#risk37) · [설정과 한글화 상세](#settings37) · [백업](#backup37) · [롤백](#rollback37)
+
+<a id="held416"></a>
+## 기존판을 유지한 4개 모드의 해결안
+
+**2026-12-30 KST · SPT 4.1.6 · 문서 조사만 진행.** 실사용 33개 업데이트 이후의 CFG·한국어 사전과 기존 시험 기록, 보관 중인 DLL의 등록 정보, Forge 배포 설명을 대조했다. 새 설치·설정 변경·실행 시험·패치 제작은 하지 않았다. 빌드는 Forge의 `builds[].id` 기준이다. 4.1.6용 배포 여부와 이 조합에서의 작동 여부를 구분한다.
+
+| 후속 검토 순서 | 기존판 → 검토판 | 보존을 우선한 판단 | 대체 가능한 범위 | 자체 패치 필요성 |
+| --- | --- | --- | --- | --- |
+| 1 · [B08](#held-b08) | Ultimate Trader Assort Editor 2.1.1 → 2.2.0 | Case 가격만 해당 상인 설정에서 관리하는 방안 우선 | CaseTrader 자체 가격표로 루블 가격 지정 가능 | 가격만이면 불필요. 재고·교환·과제까지 자동 이전하려면 난도 높음 |
+| 2 · [C13](#held-c13) | Armor Tweaks 1.0.0 → 1.1.0 | 건강 화면의 부위별 합계가 필요하면 1.0.0 유지 | Show Me The Plates로 장비별 내구도 확인 | 기존 화면과 계산까지 같아야 하면 표시 전용 모듈 검토 |
+| 3 · [B02](#held-b02) | Bring Back Concussion 1.2.2 → 1.4.0 | 음향 경로와 아드레날린 조건을 모두 고칠 때까지 1.2.2 유지 | Under Fire는 아드레날린만 일부 대체 | 파일 경로 보정과 기존 효과 복원이 각각 필요 |
+| 4 · [B04](#held-b04) | Dynamic Maps 1.2.1 → 1.3.1 | 1.2.1 + Extended 2.5.2 + Map Variants 1.2.1 유지 | 별도 지도 애드온과 Satellite로 일부 보완 | 확장 지도와 세력 표시를 나눠 이식해야 하므로 가장 큼 |
+
+순서는 기존 기능을 적게 바꾸고 문제 범위를 좁힐 수 있는 안부터 정했다. **지금은 네 모드 모두 기존판 유지**다. 해결안이 승인된 경우에도 [기존 시험 기록](audit/2026-12-29-spt-4.1.6-run.md)과 [실사용 적용표](audit/2026-12-30-live.md)를 구분한다. 6단계 시험본에는 이후 적용한 17개가 없어 현재 조합을 대표하지 않는다.
+
+<a id="held-b08"></a>
+### B08 · 가격 저장과 상인별 상품 ID
+
+**확인된 원인.** [편집기 2.2.0 · 빌드 16625](https://sp-mod.com/api/v0/mod/2834/versions?filter%5Bversion%5D=2.2.0&include=dependencies)는 시작할 때 저장한 판매 항목의 원래 ID로 대상을 찾는다. S05·S05R에서 Case의 상품 140개는 품목과 조건이 같았지만 두 기동 사이에 같은 판매 ID가 하나도 없었다. 의약품 보관함을 274,580에서 274,581루블로 바꾼 시험 기록은 남았고 재시작 후 적용은 0건이었다. 이 결과만으로 다른 상인이나 구판의 동작을 단정할 수 없다.
+
+- **설정으로 해결할 범위** · 실사용 [CaseTrader #3024](https://sp-mod.com/mod/3024/casetrader-buy-any-case) 1.0.1의 `README.md`와 `ContainerScanner.TryResolvePrice`에서 품목 템플릿 ID별 `priceOverrides`가 확인됐다. 여기에는 고정 루블 가격을 넣을 수 있고 배율보다 우선한다. 전체 배율 1, 무제한 재고, 충성도 1, 제외 목록 2개, 현재 빈 가격표를 기준으로 둔다. 과거 시험의 +1루블은 사용자 설정이 아니다. Case의 같은 상품을 두 편집기로 중복 관리하지 않는다. 고정 가격은 시세에 따라 원가와 함께 움직이지 않는다.
+- **대체재 한계** · [Assort editor #1518](https://sp-mod.com/api/v0/mod/1518/versions)은 3.9 계열, [Trader Assort Extender #2279](https://sp-mod.com/api/v0/mod/2279/versions)는 3.11 계열이다. [Live Trader Assorts #3495](https://sp-mod.com/mod/3495/live-trader-assorts)는 정해진 판매 목록·가격을 바꾸는 방식으로 개별 편집 내역을 승계하지 않는다. 고정 ID 상인에 한해 편집기 2.2.0을 사용하는 방법은 아직 검증되지 않았다.
+- **설정·한글** · `com.goatboy.ultimate-trader-assort-editor`의 편집 버튼과 내보내기 모두 켜짐, 2/2키를 유지한다. 신규 ‘조립 화면에서 게임 기본 프리셋 표시’ 1개는 시험 사전에서 확인한 꺼짐 기준이다. 상점 편집기의 영어 버튼은 F12 사전과 별개다. `edits/Ledger/assortexport.json`과 `questassortexport.json`은 원본 내보내기 자료이며 활성 편집 내역과 구분한다. 기록 버전 2.1.1과 기존 DLL 표시 2.0.0·서버 2.1.0도 구분한다. Forge의 [구판 빌드 목록](https://sp-mod.com/api/v0/mod/2834/versions)과 [CaseTrader 목록](https://sp-mod.com/api/v0/mod/3024/versions)에 각각 14636·14848이 `failed`로 표시돼 있다. 구판 복구 기준은 실제 설치 백업이다.
+- **자체 제작 가능성** · [공개 편집기 소스](https://github.com/GoatBoyo/UltimateTraderAssortEditor)와 2.2.0의 `TraderModificationPersistenceService.InitializeAndApply`가 검토 지점이다. Case 가격만 필요하다면 자체 패치는 불필요하다. 범용 처리가 필요할 경우 원래 상인·템플릿·부품 구성·변경 전 거래 조건·충성도·과제 제한이 모두 일치하는 후보가 **한 건일 때만** 대응시키는 별도 이전 도구를 검토한다. 원본 내보내기가 없거나 일치 항목이 0개 또는 복수면 보류한다. 이름이나 가격 하나만으로 연결하면 다른 상품을 덮을 수 있다.
+- **향후 채택 기준** · Case와 고정 ID 상인을 별도로 비교해 재기동 뒤 의도한 상품만 한 번 반영되고, Ledger 내보내기·과제 잠금·재고·다른 상인의 가격에 차이가 없어야 한다.
+
+<a id="held-c13"></a>
+### C13 · 건강 화면의 부위별 방어력과 장비 내구도
+
+**기능 차이.** [Armor Tweaks 1.1.0 · 빌드 16237](https://sp-mod.com/mod/3355/armor-tweaks)은 `ArmorHealthReadout`을 제거하고 GUID를 바꿨다. 기존 [건강 화면 기록](CANDIDATES-SOFT-ARMOR-SWAP.md)과 한글 사전의 ‘부위별 방어력 표시’는 머리·가슴·배·팔다리를 덮는 **방어력 합계**다. 구판 동작을 단순히 ‘방어판 내구 표시’라고 부르면 대체 범위를 과대평가하게 된다.
+
+- **대체 후보** · 제작자가 안내한 [Show Me The Plates #3410](https://sp-mod.com/mod/3410/show-me-the-plates) [1.2.0 · 빌드 16334](https://sp-mod.com/api/v0/mod/3410/versions?filter%5Bversion%5D=1.2.0&include=dependencies)는 4.1 계열 클라이언트 플러그인이다. 방어판·헬멧 인서트 등의 개별 내구도, 파손 경고, 아이콘 표시를 제공한다. 신체 부위별 합계와 같은 위치·계산을 원한다면 1.0.0이 우선이다. 패널 방식으로 충분할 때에만 1.1.0과 대체재 조합을 검토한다.
+- **설정·한글** · 기존 `kommie.armortweaks` CFG·사전 7/7키를 원형 보관한다. 새 `com.kommie.armortweaks`에는 중첩·소프트 아머 교체·장비 정비 모두 켜짐, `ExtraAbsorption=0`, `CarryToShot=true`, `DebugLog=false`의 6개와 해당 번역만 대응시킨다. 사전 파일명과 내부 `guid` 모두 맞아야 한다. 서버 `ArmorTweaks/config.json`의 교체·정비도 켜짐이다. 대체재 `com.showmetheplates.cfg`는 별도 설정이며 한국어·패널 배치는 확인되지 않았다. 기존 ArmorInfoPlus·Armor Expert·Armor Class Icon과 표시가 겹칠 수 있다.
+- **자체 제작 가능성** · 중간 난도다. 구판의 `HealthPanelPatch`가 연결하던 건강 화면에 읽기 전용 표시 모듈을 별도로 두고 기존 한국어 항목을 옮기는 방안이다. 장착·파손·수리·중첩 때 원래 합계와 같아야 한다. 장비 슬롯과 서버의 피해 계산은 변경 대상에서 제외한다. 구판 DLL과 신판 DLL을 동시에 올려 기능 하나를 되살리는 방식은 중복 패치 위험이 있다.
+- **향후 채택 기준** · 결속 모드이므로 동일 시점 프로필·장착품·서버 설정이 필요하다. 소프트 아머 탈착, 부위별 수치, 장비 내구 및 재접속 후 장착 상태가 유지돼야 한다. 대체재의 표시 방식 변경을 허용하지 않으면 기존판을 유지한다.
+
+<a id="held-b02"></a>
+### B02 · 음원 경로와 아드레날린 복원을 분리
+
+**서로 다른 두 문제.** [Bring Back Concussion 1.4.0 · 빌드 16732](https://sp-mod.com/api/v0/mod/2550/versions?filter%5Bversion%5D=1.4.0&include=dependencies)에서 음원은 `Resources/brownian.ogg`에 있지만 `BrownianNoise.FindClipFile`이 반환한 경로는 폴더에서 끝났다. S03의 404와 일치한다. 아드레날린 옵션 두 개는 별도로 등록이 없어졌다. 구판의 `ConcussionPatch`와 `RollForAdrenalineValues`는 머리 피격 시 스트레스 저항에 따른 확률로 진통 효과를 준다. 재다운로드나 CFG 복사만으로 두 동작을 복구하기 어렵다.
+
+- **기존판 유지 조건** · `com.harmonyzt.BringBackConcussion`의 기존 22/22키를 보관한다. 강도 0.75, 지속 5초, 이명 꺼짐, 패닉 켜짐, 폭발 반경 7, 소리 회복 6초, 아드레날린 켜짐·10초를 기준으로 삼는다. 현재 [Effects Manager Framework #3123](https://sp-mod.com/api/v0/mod/3123/versions) 1.2.0은 그대로 둔다. 1.4.0의 일부 흐림 옵션 설명에 적힌 1.3 이상은 조회한 4.1 계열 배포 목록에서 확인되지 않았다. 5용 2.x를 섞지 않는다.
+- **중간판·대체 후보** · [1.3.1 · 빌드 16609](https://sp-mod.com/api/v0/mod/2550/versions?filter%5Bversion%5D=1.3.1)는 폴더 오타와 선택 의존성 관련 초기화 수정이 명시됐다. 1.4.0의 경로 오류와 구판의 아드레날린 보존을 모두 해결했다는 근거는 없다. [Under Fire – Adrenaline #3147](https://sp-mod.com/mod/3147/under-fire-adrenaline) [1.0.1 · 빌드 16549](https://sp-mod.com/api/v0/mod/3147/versions?filter%5Bversion%5D=1.0.1&include=dependencies)는 #3123이 필요하며 피격·근접 탄환에 반응한다. 기존 머리 피격 확률·10초·한국어와의 일치는 미확인이다. 1.2.2에 겹쳐 쓰면 효과 중첩 우려가 있고 음원 경로도 해결하지 못한다. [Get Concussed #1804](https://sp-mod.com/api/v0/mod/1804/versions)는 3.x용, [Real Sound Simulation #3367](https://sp-mod.com/api/v0/mod/3367/versions?filter%5Bversion%5D=0.9.3&include=dependencies)은 4.1.6용 0.9.3도 #2550에 의존해 단독 대체재에서 제외한다.
+- **자체 제작 가능성** · [제작자 소스](https://github.com/harmonyzt/BringBackConcussion)와 대상 빌드의 일치 여부를 먼저 가린다. 음원 파일 경로 보정은 범위가 작다. 기존 스트레스 저항 확률·발동 조건·지속·해제를 별도로 복원하는 작업은 중간 이상 난도다. 다른 모드가 효과를 이미 부여하면 이중 발동하지 않도록 책임을 한쪽으로 한정한다. 구판 단일 DLL과 신판 폴더를 함께 두지 않는다.
+- **한글·향후 채택 기준** · 기존 22개 중 삭제된 2개는 독립 기능이 복원될 때만 다시 연결한다. 시험용 신규 번역 31개는 보관 자료이며 실사용 사전에 반영하지 않았다. 추후에는 소리 로드 오류 해소, 기존 아드레날린 10초, 이명 꺼짐과 회복 뒤 시청각 효과 해제를 따로 판정한다.
+
+<a id="held-b04"></a>
+### B04 · 지도 확장의 명시적 비호환
+
+**확장 유지가 우선이면 1.2.1로 고정한다.** [Dynamic Maps 1.3.0 배포 내역](https://sp-mod.com/api/v0/mod/1431/versions?filter%5Bversion%5D=1.3.0)에 이미 Extended 비호환이 명시됐다. [1.3.1 · 빌드 16474](https://sp-mod.com/api/v0/mod/1431/versions?filter%5Bversion%5D=1.3.1)의 DLL도 `com.blackhawk.dynamicmapsextended`를 차단한다. [Extended 2.5.2](https://sp-mod.com/mod/3097/dynamicmaps-extended)는 Dynamic Maps와 Map Variants를 요구한다. S04에서는 기본 지도·확장·자체 마커 세 개가 함께 로드되지 않았다. 1.3.0으로만 내리거나 파일명·순서를 바꾸는 방법은 해법이 아니다.
+
+- **현재 보존 범위** · 본체 83/83키, Extended 58/58키, Map Variants 3/3키, 자체 ‘모드 세력 표시’ 켜짐을 한 묶음으로 본다. 본체 서버의 아군·적·보스·스캐브 마커 4개 허용, 층 이동·줌·중앙 정렬 단축키, 세력별 색과 역할, 등대·인터체인지 Vanilla 선택도 포함한다. 자체 플러그인의 토글은 한국어로 직접 등록된다. 시험용 본체 신규 번역 12개는 별도 보관한다.
+- **확장을 대체할 때** · 본체 1.3.1과 Extended를 함께 쓰지 않는 구성이 전제다. [Acid’s Addon #213](https://sp-mod.com/addon/213/acids-addon-for-dynamic-maps) [1.0.0](https://sp-mod.com/api/v0/addon/213/versions)은 본체 `~1.3.0` 대상이며 인터체인지 백포트 지도를 제공한다. 기존 [Satellite 2.0.2](https://sp-mod.com/mod/3373/satellite)와 애드온 200~203은 웹에서 쇄빙선·인터체인지·연구소·등대 지도를 보완한다. Extended의 Factory Classic, LabsBoiler, 쇄빙선 16층 선택과 아트, 세력별 색·모양을 게임 내 미니맵에 그대로 제공한다는 근거는 없다. S06에서 보스 응답 차이가 남은 3종은 별도 확인 대상이다.
+- **자체 제작 가능성** · [기존 마커 소스](../src/DynamicMapsFactionMarkers/README.md)의 `TryAddMarker(IPlayer)`, `ShouldShowCategory(string)`, `ModdedMapScreen.ReadConfig()`와 `_lastMapView`·`_playerMarkers`·`_dynamicMarkerProviders`가 양쪽 DLL에 남아 있다. 자체 마커를 이식할 여지는 있다. 다만 1.3 계열의 본지도·미니맵 분리와 비기본 봇 공통 표시 때문에 중복·갱신 누락은 미확인이다. 지도 데이터·층·좌표 이식은 마커와 별개로 난도가 높다. [공식 본체 소스](https://github.com/mpstark/SPT-DynamicMaps)의 애드온 구조를 우선 검토하고 비호환 선언만 지우는 접근은 제외한다.
+- **향후 채택 기준** · 새 조합에서도 역할 33개, 층별 위치·마커·세력 토글·확대·변형 지도가 보존돼야 한다. 58개 확장 설정은 대응표가 생길 때까지 원본으로 보관한다. 복구 범위는 게임 플러그인, 서버 폴더, `EscapeFromTarkov_Data/Managed`의 `Unity.InternalAPIEngineBridge.003.dll`과 `Unity.VectorGraphics.dll`까지다.
+
+### 재개 시 공통 원칙
+
+1. 33개가 반영된 현행 조합을 새로 복제하고, 해당 시점의 설정·사전·프로필·DB와 연동 파일을 묶어 보관한다. 33개 업데이트 **이전**의 `before-live-1230`을 이 4개만의 새 복귀점으로 쓰면 그 이후 변경까지 잃을 수 있다.
+2. 보존 기준은 `BepInEx/config/<GUID>.cfg`와 `BepInEx/plugins/SptKoreanConfig/lang/<GUID>.json`의 섹션·키·형식·값·설명이다. 대체재의 신규 GUID와 자체 UI 문구는 따로 대조한다. 사전이 있어도 삭제된 기능은 돌아오지 않는다.
+3. 대체재·패치안은 가능성 평가다. 이번 조사에서 모드 파일을 내려받거나 빌드·실행하지 않았다. 공개 저장소의 기본 브랜치와 4.1.6용 배포본의 소스 일치, 패치 재배포 조건, 새 조합의 기능·한국어·재접속은 미확인이다. [이전 문제와 복구 절차](fixes/2026-12-29-spt-416-trial.md) 참조.
+
+[13단계 순서](#steps37) · [실사용 처리표](audit/2026-12-30-live.md) · [문서 색인](README.md)
 
 <a id="order416"></a>
 ## 48개 상향 후보의 검토 결과
@@ -297,7 +362,7 @@ A~C는 [단계별 순서표](#steps37)와 연결하는 참조 번호다. D~F의 
 | C10 | [954 Borkel's Realistic Night Vision Goggles (NVGs and T-7)](https://sp-mod.com/mod/954/borkels-realistic-night-vision-goggles-nvgs-and-t-7) | 3.0.4 → [3.0.5](https://sp-mod.com/api/v0/mod/954/versions?filter%5Bversion%5D=3.0.5&include=dependencies) | 33527 · `~4.1.0` | 결속 | #2930 검증 뒤 야시경별 렌더링과 부착형 광학 장비를 별도 비교 |
 | C11 | [3099 ReflectSix](https://sp-mod.com/mod/3099/reflectsix) | 1.0.2 → [1.0.3](https://sp-mod.com/api/v0/mod/3099/versions?filter%5Bversion%5D=1.0.3&include=dependencies) | 16089 · `4.1.6` | — | SSR 비활성 옵션과 프레임·반사 품질 확인. 다른 Six 계열은 고정 |
 | C12 | [3221 TraceSix - Full Raytracing and Voxel GI](https://sp-mod.com/mod/3221/tracesix-full-raytracing-and-voxel-gi) | 1.0.1 → [1.1.0](https://sp-mod.com/api/v0/mod/3221/versions?filter%5Bversion%5D=1.1.0&include=dependencies) | 16087 · `4.1.6` | — | 배포 설명에 설정 초기화 안내. 현행 설정 기록 후 같은 지도에서 광원·프레임·VRAM 비교 |
-| C13 | [3355 Armor Tweaks and Additions](https://sp-mod.com/mod/3355/armor-tweaks) | 1.0.0 → [1.1.0](https://sp-mod.com/api/v0/mod/3355/versions?filter%5Bversion%5D=1.1.0&include=dependencies) | 16237 · `4.1.x` | 결속 | ArmorHealthReadout 제거. 방탄판 내구 표시 공백과 기존 장비·방어구 슬롯 확인 |
+| C13 | [3355 Armor Tweaks and Additions](https://sp-mod.com/mod/3355/armor-tweaks) | 1.0.0 → [1.1.0](https://sp-mod.com/api/v0/mod/3355/versions?filter%5Bversion%5D=1.1.0&include=dependencies) | 16237 · `4.1.x` | 결속 | ArmorHealthReadout 제거. 건강 화면의 부위별 방어력 합계 누락과 기존 장비·방어구 슬롯 확인 |
 | C14 | [2908 Tarkin's Hideout Cat](https://sp-mod.com/mod/2908/tarkins-hideout-cat) | 1.1.1 → [1.1.2](https://sp-mod.com/api/v0/mod/2908/versions?filter%5Bversion%5D=1.1.2&include=dependencies) | 16270 · `~4.1.0` | — | 은신처 소리와 장식 표시 확인. 인테리어 변경과 분리 |
 | C15 | [3166 Arena Map Port](https://sp-mod.com/mod/3166/arena-map-port) | 0.6.0 → [1.0.1](https://sp-mod.com/api/v0/mod/3166/versions?filter%5Bversion%5D=1.0.1&include=dependencies) | 32998 · `~4.1.0` | — | 0.6.0 출발. 1.0.0 전용 소형 핫픽스는 대상 밖. 전체판의 공간·로딩·종료 정지 여부 확인 |
 | C16 | [3156 GF2 Skin Pack](https://sp-mod.com/mod/3156/gf2-skin-pack) | 1.2.4 → [1.2.5](https://sp-mod.com/api/v0/mod/3156/versions?filter%5Bversion%5D=1.2.5&include=dependencies) | 16224 · `4.1.6` | — | #1277은 ZIP·게임 1.0.8과 서버 1.1.0 구분. #2310 3.0.7 유지. 캐릭터 선택·외형 저장 대조 |
@@ -387,7 +452,7 @@ A~C는 [단계별 순서표](#steps37)와 연결하는 참조 번호다. D~F의 
 | C03 Ultimate Flea | 제작자가 기본 설정 파일 포함을 알렸다. 수정한 설정 7개는 새 키에 맞춰 병합한다. 가격·거래 통계는 설정과 별도로 보존한다. |
 | C04 Trader Modding | [3.0.0 안내](https://sp-mod.com/api/v0/mod/1283/versions?filter%5Bversion%5D=3.0.0)상 현재 #1300 1.2.0은 기존 툴팁을 계속 표시한다. 2.0.0은 통합 기능과 함께 쓰면 자체 표시가 중지된다. #1300도 결속 표기가 있어 **기존 조합을 고정**하고, 이 조합을 분리 시험할 조건이 갖춰질 때까지 C04 채택을 미룬다. |
 | C08 Hideout Interiors · C12 TraceSix | [인테리어 1.2.0의 배치 유지 안내](https://sp-mod.com/api/v0/mod/3326/versions?filter%5Bversion%5D=1.2.0)는 1.1.0에서 올릴 때의 설명이다. 현행은 1.0.0이다. [TraceSix 1.1.0](https://sp-mod.com/api/v0/mod/3221/versions?filter%5Bversion%5D=1.1.0)은 설정 초기화를 명시한다. 배치 복원 및 재입력 방법을 먼저 확인한다. |
-| C13 Armor Tweaks · C19 Prestige Perks | 내구 표시 기능 제거는 번역 복구로 해결할 수 없다. 전송품의 코인 변환은 [이전 사고 기록](fixes/2026-11-16-prestige-perks-eats-transfer.md)을 기준으로 결산까지 확인한다. 두 기능 모두 수용 기준을 충족하지 못하면 원래 버전을 유지한다. |
+| C13 Armor Tweaks · C19 Prestige Perks | 부위별 방어력 합계 기능 제거는 번역 복구로 해결할 수 없다. 전송품의 코인 변환은 [이전 사고 기록](fixes/2026-11-16-prestige-perks-eats-transfer.md)을 기준으로 결산까지 확인한다. 두 기능 모두 수용 기준을 충족하지 못하면 원래 버전을 유지한다. |
 
 **표의 근거** · ‘필수’는 기존 DLL의 강제 의존 또는 Forge의 연결 정보, ‘선택’은 선택적 연동, ‘참조’는 어셈블리 참조다. ‘기능’은 작업 영역이 겹쳐 시험할 항목이다. 의존성 표시는 충돌이 발생했다는 뜻이 아니다. 모드명을 누르면 해당 목표 버전의 Forge 응답을 볼 수 있다. 비교에 쓰는 기존 ID는 [설치 목록](INSTALLED-MODS.md)과 [전체 CSV](audit/2026-12-29-spt-4.1.6-mods.csv)에 있다.
 
@@ -489,7 +554,7 @@ A~C는 [단계별 순서표](#steps37)와 연결하는 참조 번호다. D~F의 
 | C10 · #954 | 장비별 CFG와 Assets/NVG·Thermal·LensLayouts 대조. 추가 광학 프로필은 새 기본값에서 비교 | 916/916 | 신규 키 확인 · 현행 916개 설정 키. 추가 고글·렌즈 프로필의 섹션과 설명 대조 | B/BorkelRNVG/Assets, S/BorkelRNVGServer와 장착 장비 프로필 |
 | C11 · #3099 | SSR 옵션·반사·프레임 기준 보존. 다른 Six 모드는 고정하고 비교 | 43/43 | 키 대조 · SSR·반사 옵션과 제거·변경된 설명 확인 | B/ReflectSix/Assets, 기존 화면 옵션과 비교 기준 |
 | C12 · #3221 | 초기화 명시 · 84개 키의 현재 값을 따로 보존하고 새 기본값에서 필요한 값만 재입력. 유리 투시 기본 꺼짐 | 84/84 | 키 대조 · 초기화 뒤 광원·유리 옵션의 이름·설명 및 삭제된 항목 확인 | B/TraceSix 전체·native DLL과 CFG, 기존 그래픽 옵션 비교표 |
-| C13 · #3355 | 현행 기록 밖 서버 config.json 보존. 1.1.0에서 ArmorHealthReadout 제거 | 7/7 | 기능 제거 · 사라진 내구 표시와 번역 누락을 구분. F12의 남은 장비 옵션 확인 | B/ArmorTweaks.dll, S/ArmorTweaks/config.json, 착용 방어판·내구 기준 |
+| C13 · #3355 | 현행 기록 밖 서버 config.json 보존. 1.1.0에서 ArmorHealthReadout 제거 | 7/7 | 기능 제거 · 사라진 부위별 방어력 합계와 번역 누락을 구분. F12의 남은 장비 옵션 확인 | B/ArmorTweaks.dll, S/ArmorTweaks/config.json, 착용 방어판·내구 기준 |
 | C14 · #2908 | 고양이 설정과 CatNodeGraph.json 대조. 자산·소리 변경은 한 묶음으로 확인 | 2/2 | 키 대조 · F12·은신처 안내·장식 이름의 글꼴 확인 | B/tarkin-HideoutCat 전체·bundles, 은신처 상태 |
 | C15 · #3166 | 0.6.0에서 1.0.1 전체판 기준. 1.0.0 전용 핫픽스 제외. 맵별 설정·조명 대조 | 4/4 | 키 대조 · 새 맵 이름·스폰 선택·탈출 문구와 F12 확인 | B/maschine-ArenaMapPort·S/ArenaMapPort 전체와 원래 번들 |
 | C16 · #3156 | 별도 CFG 미확인. db/CustomClothing·CustomHeads ID 및 착용 머리·의상 기록 | — | 전용 확인 · 신규 캐릭터·외형 이름과 현행 한국어 로케일의 미등록 ID 비교 | S/GF2 Skin Pack 전체, #1277 양쪽·외형 프로필 |
