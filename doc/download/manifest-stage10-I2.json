@@ -2,7 +2,7 @@
   "stage": "stage10-I2",
   "spt": "4.1.6",
   "note": "10-I 의 뒤 묶음. Six 계열 6개는 같은 제작자 묶음이라 서로 전제가 있을 수 있어 하나씩 넣고 기록을 따로 남긴다. TraceSix·POMSix·CloudSix 는 무거우므로 프레임을 함께 본다. 설치된 Amands Sense 와 화면이 겹치는지도 이 단계 내내 본다. 계획은 PLAN-STAGE10.md 10-I.",
-  "totalSize": 25728969,
+  "totalSize": 25952317,
   "mods": [
     {
       "group": "10I2-1",
@@ -26,10 +26,10 @@
       "group": "10I2-3",
       "id": 3099,
       "name": "ReflectSix",
-      "version": "1.0.2",
-      "size": 301847,
+      "version": "1.0.3",
+      "size": 356994,
       "profileBinding": false,
-      "link": "https://sp-mod.com/mod/download/3099/reflectsix/1.0.1"
+      "link": "https://sp-mod.com/mod/download/3099/reflectsix/1.0.3/16089"
     },
     {
       "group": "10I2-4",
@@ -53,10 +53,10 @@
       "group": "10I2-6",
       "id": 3221,
       "name": "TraceSix - Full Raytracing and Voxel GI",
-      "version": "1.0.1",
-      "size": 706181,
+      "version": "1.1.0",
+      "size": 874382,
       "profileBinding": false,
-      "link": "https://sp-mod.com/mod/download/3221/tracesix-full-raytracing-and-voxel-gi/1.0.1"
+      "link": "https://sp-mod.com/mod/download/3221/tracesix-full-raytracing-and-voxel-gi/1.1.0/16087"
     }
   ]
 }

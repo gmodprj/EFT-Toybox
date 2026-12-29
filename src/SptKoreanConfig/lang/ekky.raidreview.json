@@ -67,6 +67,14 @@
     "Tracking Settings/Ballistics Tracking": {
       "name": "탄도 기록",
       "desc": "탄도의 위치를 기록한다."
+    },
+    "Server/6. WebSocket Keepalive": {
+      "name": "6. 웹소켓 연결 유지 간격",
+      "desc": "연결을 유지하기 위한 신호를 몇 초마다 보낼지 정한다. 유휴 연결을 끊는 프록시를 쓰면 30초 정도로 둔다. 0이면 끈다. 다시 시작해야 적용된다."
+    },
+    "Server/7. Auto Reconnect": {
+      "name": "7. 자동 재연결",
+      "desc": "서버 재시작 등으로 연결이 끊기면 레이드 사이에 다시 연결한다. 끄면 게임을 다시 시작할 때까지 기록이 중단된다."
     }
   }
 }

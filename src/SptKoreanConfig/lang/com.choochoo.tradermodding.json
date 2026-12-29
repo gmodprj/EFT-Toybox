@@ -8,30 +8,46 @@
     "4. Highlight Items": "4. 강조 표시",
     "5. Color Settings": "5. 색 설정",
     "6. Detaching Items": "6. 부품 떼어 오기",
-    "7. Invert Trader Only Items": "7. 상인 물건 반대로 보기"
+    "7. Invert Trader Only Items": "7. 상인 물건 반대로 보기",
+    "8. Stats Tooltip": "8. 능력치 툴팁"
   },
   "settings": {
     "1. General/Default to trader only view": {
       "name": "상인 물건만 보기로 시작",
       "desc": "게임을 켜거나 레이드를 마친 뒤 개조 화면을 처음 열 때 상인 물건만 보여 줄지 정한다."
     },
-    "1. General/Color borders": { "name": "칸 테두리에 색 입히기", "desc": "부품 칸의 테두리를 구할 수 있는지에 따라 색으로 구분한다." },
+    "1. General/Color borders": {
+      "name": "칸 테두리에 색 입히기",
+      "desc": "부품 칸의 테두리를 구할 수 있는지에 따라 색으로 구분한다."
+    },
     "1. General/Show attached items (Not buyable)": {
       "name": "다른 총에 달린 부품도 표시",
       "desc": "이미 다른 총에 달려 있어 상인에게서는 살 수 없는 부품도 보여 준다."
     },
-
-    "2. Price Tags/Show price tags on items": { "name": "상인 가격표 표시", "desc": "부품 아이콘에 상인 가격을 붙인다." },
-    "2. Price Tags/Show flea price tags": { "name": "플리 가격표 표시", "desc": "상인에게 없는 부품은 플리마켓 시세를 붙인다." },
+    "2. Price Tags/Show price tags on items": {
+      "name": "상인 가격표 표시",
+      "desc": "부품 아이콘에 상인 가격을 붙인다."
+    },
+    "2. Price Tags/Show flea price tags": {
+      "name": "플리 가격표 표시",
+      "desc": "상인에게 없는 부품은 플리마켓 시세를 붙인다."
+    },
     "2. Price Tags/Price tags on current weapon": {
       "name": "지금 총의 부품에도 가격표",
       "desc": "지금 개조 중인 총에 이미 달린 부품에도 상인 가격을 붙인다. 기본은 꺼짐이며, 꺼 두는 쪽이 깔끔하다."
     },
-    "2. Price Tags/Abbreviate prices": { "name": "가격 줄여 쓰기", "desc": "69420 을 69,4k 처럼 줄여 적는다." },
-
-    "3. Build Cost/Show build cost panel": { "name": "제작 비용 창 표시", "desc": "총 개조 비용을 보여 주는 창을 띄운다." },
-    "3. Build Cost/Build cost font size": { "name": "제작 비용 글자 크기", "desc": "제작 비용 창의 글자 크기." },
-
+    "2. Price Tags/Abbreviate prices": {
+      "name": "가격 줄여 쓰기",
+      "desc": "69420 을 69,4k 처럼 줄여 적는다."
+    },
+    "3. Build Cost/Show build cost panel": {
+      "name": "제작 비용 창 표시",
+      "desc": "총 개조 비용을 보여 주는 창을 띄운다."
+    },
+    "3. Build Cost/Build cost font size": {
+      "name": "제작 비용 글자 크기",
+      "desc": "제작 비용 창의 글자 크기."
+    },
     "4. Highlight Items/Highlight items on current weapon": {
       "name": "지금 총의 부품 강조",
       "desc": "지금 개조 중인 총에 달려 있는 부품을 강조한다."
@@ -44,8 +60,10 @@
       "name": "바로 쓸 수 있는 부품 강조",
       "desc": "어느 총에도 달려 있지 않아 바로 쓸 수 있는 부품을 강조한다."
     },
-
-    "5. Color Settings/Color for items on current weapon": { "name": "지금 총의 부품 색", "desc": "지금 개조 중인 총에 달린 부품을 강조할 색." },
+    "5. Color Settings/Color for items on current weapon": {
+      "name": "지금 총의 부품 색",
+      "desc": "지금 개조 중인 총에 달린 부품을 강조할 색."
+    },
     "5. Color Settings/Color for attached items (Not buyable)": {
       "name": "다른 총의 부품 색 (못 삼)",
       "desc": "상인에게서 살 수 없는, 다른 총에 달린 부품을 강조할 색."
@@ -54,16 +72,73 @@
       "name": "다른 총의 부품 색 (살 수 있음)",
       "desc": "상인에게서 살 수 있는, 다른 총에 달린 부품을 강조할 색."
     },
-    "5. Color Settings/Color for usable items": { "name": "바로 쓸 수 있는 부품 색", "desc": "바로 쓸 수 있는 부품을 강조할 색." },
-
+    "5. Color Settings/Color for usable items": {
+      "name": "바로 쓸 수 있는 부품 색",
+      "desc": "바로 쓸 수 있는 부품을 강조할 색."
+    },
     "6. Detaching Items/Also detach from equipped guns": {
       "name": "착용 중인 총에서도 떼어 오기",
       "desc": "쓰고 있는 부품을 떼어 올 때 지금 착용한 총에서도 빼 올지 정한다. 떼어 올 순서는 여전히 따로 있는 부품 → 창고의 총 순이다."
     },
-
     "7. Invert Trader Only Items/HIDE all items from traders instead": {
       "name": "상인 물건을 오히려 숨기기",
       "desc": "상인 물건과 내 물건만 보여 주는 대신, 상인 물건을 전부 감춘다."
+    },
+    "1. General/Sort mods by": {
+      "name": "부품 정렬 기준",
+      "desc": "목록을 열 때 게임 기본 순서, 이름순, 낮은 가격순 중 하나로 정렬한다. 펼친 목록에서 Alt를 누르면 반동, 인체공학 또는 무게로 정렬할 수 있다."
+    },
+    "1. General/Hold Alt to compare stats": {
+      "name": "Alt를 누르는 동안 능력치 비교",
+      "desc": "장착 중인 부품과 비교한 변화량을 표시하고 좋은 순서대로 정렬한다. Alt를 누른 채 휠을 돌리면 기준이 바뀐다. 키를 놓으면 수치는 숨겨지고 순서는 목록을 닫을 때까지 유지된다."
+    },
+    "1. General/First stat when holding Alt": {
+      "name": "Alt로 처음 볼 능력치",
+      "desc": "게임 시작 후 처음 Alt를 눌렀을 때 표시한다. 그 뒤에는 마지막으로 본 능력치가 나온다."
+    },
+    "1. General/Mouse wheel zoom": {
+      "name": "휠로 확대·축소",
+      "desc": "마우스 휠로 무기를 확대하거나 축소한다. UI Fixes의 확대 기능이 켜져 있으면 자동으로 물러난다."
+    },
+    "1. General/Make room when assembling": {
+      "name": "조립할 공간 확보",
+      "desc": "완성한 총이 더 많은 칸을 차지하면 먼저 옆으로 옮긴다. 주변에 자리가 없으면 가장 가까운 빈 곳으로 옮긴다."
+    },
+    "3. Build Cost/Build cost panel offset": {
+      "name": "제작 비용 창 위치",
+      "desc": "버튼 아래 기본 위치에서 얼마나 옮겼는지 나타낸다. 제목을 끌어 옮기고 두 번 누르면 원래 위치로 돌아간다."
+    },
+    "3. Build Cost/Quick buy flea items": {
+      "name": "플리 물품 빠른 구매",
+      "desc": "상인에게 없는 부품은 플리마켓 최저가로 사고 제작 비용에 포함한다. 플리 가격표 표시와 플리마켓 이용 권한이 필요하다."
+    },
+    "3. Build Cost/Quick buy also assembles": {
+      "name": "빠른 구매 후 바로 조립",
+      "desc": "빠른 구매 뒤 즉시 조립한다. Shift를 누른 채 클릭하면 구매만 한다. 끄면 두 동작이 서로 바뀐다."
+    },
+    "6. Detaching Items/Ask before detaching": {
+      "name": "떼어 오기 전 확인",
+      "desc": "어느 총에서 어떤 부품을 떼어 올지 먼저 보여 준다. 끄면 버튼을 누를 때 바로 떼어 온다."
+    },
+    "2. Price Tags/Use trader barters": {
+      "name": "상인 물물교환 표시",
+      "desc": "돈으로 살 수 없는 부품에 파란색으로 교환 조건을 표시한다. 창고에 필요한 물품이 없으면 흐리게 보인다. 상인 물건만 볼 때도 포함한다."
+    },
+    "3. Build Cost/Quick buy barters": {
+      "name": "빠른 구매에 물물교환 포함",
+      "desc": "창고에 따로 있는 물품만 교환에 쓴다. 무기와 부품, 잠긴 물건, 내용물이 든 물건은 제외한다. 제작 비용 창에 소모할 물품을 보여 준다."
+    },
+    "8. Stats Tooltip/Show stats in tooltips": {
+      "name": "툴팁에 능력치 표시",
+      "desc": "무기 개조나 조립 화면에서 부품 위에 마우스를 놓으면 능력치를 보여 준다. 펼친 목록에서는 현재 장착한 부품과 비교한다."
+    },
+    "8. Stats Tooltip/Key to switch to plain stats": {
+      "name": "부품 자체 능력치 보기 키",
+      "desc": "누르는 동안 비교를 멈추고 해당 부품 자체의 능력치만 보여 준다."
+    },
+    "8. Stats Tooltip/Extra stats": {
+      "name": "추가 능력치",
+      "desc": "툴팁을 짧게 유지하기 위해 평소 숨기는 능력치다."
     }
   }
 }

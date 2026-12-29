@@ -2,16 +2,16 @@
   "stage": "stage10-J",
   "spt": "4.1.6",
   "note": "10-J 도구·성능 7개. 로더·설정 화면·오버레이를 건드려 다른 모드 전체에 영향이 가므로 하나씩 넣고 그때마다 전체 로드 수를 다시 센다. Better BepInEx(3207)는 BepInEx 자체를 건드리니 넣은 뒤 플러그인 로드 수가 줄지 않았는지 반드시 다시 세고 줄면 되돌린다. Combat Log(3072)는 WebOverlay(2879, 10-B) 뒤에만 들어간다. Raid Review(1479)는 자체 웹 화면과 DB 를 만드니 기존 경로(WebConfigBridge·ORBIT·QuestCodex·LotsofLoot 등)와 겹치지 않는지 본다. 계획은 PLAN-STAGE10.md 10-J.",
-  "totalSize": 8054712,
+  "totalSize": 8178524,
   "mods": [
     {
       "group": "10J-1",
       "id": 1479,
       "name": "Raid Review",
-      "version": "1.10.0",
-      "size": 5762581,
+      "version": "1.11.0",
+      "size": 5884286,
       "profileBinding": false,
-      "link": "https://sp-mod.com/mod/download/1479/raid-review/1.10.0"
+      "link": "https://sp-mod.com/mod/download/1479/raid-review/1.11.0/16297"
     },
     {
       "group": "10J-2",
@@ -35,10 +35,10 @@
       "group": "10J-4",
       "id": 3207,
       "name": "Better BepInEx",
-      "version": "1.0.4",
-      "size": 61965,
+      "version": "1.1.0",
+      "size": 64072,
       "profileBinding": false,
-      "link": "https://sp-mod.com/mod/download/3207/better-bepinex/1.0.3"
+      "link": "https://sp-mod.com/mod/download/3207/better-bepinex/1.1.0/33045"
     },
     {
       "group": "10J-5",

@@ -2,16 +2,16 @@
   "stage": "stage10-G",
   "spt": "4.1.6",
   "note": "10-G 전리품·경제·봇 이름 11개. 서버 쪽 전리품·가격 생성이라 서버 테스트로 거의 다 드러난다 — 플리마켓 생성 단계에서 터지면 거기서 멈춘다. Lots of Loot Redux(1619)는 설치된 전리품 모드와 배율이 누적될 수 있어 넣은 뒤 맵 하나를 돌아 전리품 밀도를 눈으로 본다. Fast Sell In Flea(2207)는 SVM 플리 설정과 함께 본다. 계획은 PLAN-STAGE10.md 10-G.",
-  "totalSize": 1234982,
+  "totalSize": 1242875,
   "mods": [
     {
       "group": "10G-01",
       "id": 1619,
       "name": "Lots of Loot Redux",
-      "version": "4.2.2",
-      "size": 112671,
+      "version": "5.0.0",
+      "size": 120564,
       "profileBinding": false,
-      "link": "https://sp-mod.com/mod/download/1619/lots-of-loot-redux/4.2.2"
+      "link": "https://sp-mod.com/mod/download/1619/lots-of-loot-redux/5.0.0/33071"
     },
     {
       "group": "10G-02",

@@ -15,9 +15,9 @@
     {
       "id": 1342,
       "name": "UI Fixes",
-      "version": "6.0.4",
-      "size": 184465,
-      "link": "https://sp-mod.com/mod/download/1342/ui-fixes/6.0.4",
+      "version": "6.0.5",
+      "size": 185008,
+      "link": "https://sp-mod.com/mod/download/1342/ui-fixes/6.0.5/33292",
       "fika": "compatible",
       "deps": []
     },
@@ -201,9 +201,9 @@
     {
       "id": 1283,
       "name": "Trader Modding And Improved Weapon Building",
-      "version": "2.1.2",
-      "size": 30477,
-      "link": "https://sp-mod.com/mod/download/1283/trader-modding-and-improved-weapon-building/2.1.2",
+      "version": "3.0.0",
+      "size": 100439,
+      "link": "https://sp-mod.com/mod/download/1283/trader-modding-and-improved-weapon-building/3.0.0/33312",
       "fika": "unknown",
       "deps": []
     },

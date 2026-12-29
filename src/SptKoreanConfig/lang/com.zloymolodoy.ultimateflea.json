@@ -8,6 +8,10 @@
     "Selling/QuickListFromStash": {
       "name": "보관함에서 바로 올리기",
       "desc": "보관함에서 아이템을 오른쪽 눌렀을 때 'UltimateFlea: List' 를 함께 띄우고, 고르면 플리마켓에 곧바로 매물로 올린다."
+    },
+    "Selling/QuickListPriceMode": {
+      "name": "빠른 등록 가격 기준",
+      "desc": "플리마켓의 최저가(min), 평균가(avg), 최고가(max) 중 서버에 설정된 기준을 따른다."
     }
   }
 }

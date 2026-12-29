@@ -2,34 +2,34 @@
   "stage": "stage10-B",
   "spt": "4.1.6",
   "note": "10-B 선행·프레임워크 7개. 뒤 단계가 요구하는 것부터 넣는다 — 3123→3121(10-E2), 2879→3072(10-J), 3040→3097(10-M), 3054→3158(10-D). 전부 비결속·의존성 없음. 7개를 -SkipTest 로 복사하고 마지막 하나에서 서버 테스트를 한 번 돌린다. 계획은 PLAN-STAGE10.md §10-B.",
-  "totalSize": 7486059,
+  "totalSize": 7595473,
   "mods": [
     {
       "group": "10B-1",
       "id": 3123,
       "name": "Effects Manager Framework",
-      "version": "1.1.0",
-      "size": 30593,
+      "version": "1.2.0",
+      "size": 45030,
       "profileBinding": false,
-      "link": "https://sp-mod.com/mod/download/3123/effects-manager-framework/1.1.0"
+      "link": "https://sp-mod.com/mod/download/3123/effects-manager-framework/1.2.0/16731"
     },
     {
       "group": "10B-2",
       "id": 2879,
       "name": "WebOverlay",
-      "version": "1.12.0",
-      "size": 179600,
+      "version": "1.16.0",
+      "size": 227098,
       "profileBinding": false,
-      "link": "https://sp-mod.com/mod/download/2879/weboverlay/1.12.0"
+      "link": "https://sp-mod.com/mod/download/2879/weboverlay/1.16.0/33652"
     },
     {
       "group": "10B-3",
       "id": 3040,
       "name": "Map Variants",
-      "version": "1.1.0",
-      "size": 4055810,
+      "version": "1.2.1",
+      "size": 4067518,
       "profileBinding": false,
-      "link": "https://sp-mod.com/mod/download/3040/map-variants/1.1.0"
+      "link": "https://sp-mod.com/mod/download/3040/map-variants/1.2.1/16330"
     },
     {
       "group": "10B-4",
