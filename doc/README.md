@@ -2,6 +2,8 @@
 
 > **2026-12-30 · SPT 4.1.6 실사용 33개 업데이트 · 기존판 4개 유지 · 남은 실행 시험 보류**
 >
+> [제외 4개 모드의 설정·한글 보존과 대체·패치 방안](UPDATE-CHECK-4.1.6-2026-12-29.md#held416) · [상인](UPDATE-CHECK-4.1.6-2026-12-29.md#held-b08) · [방어구](UPDATE-CHECK-4.1.6-2026-12-29.md#held-c13) · [뇌진탕](UPDATE-CHECK-4.1.6-2026-12-29.md#held-b02) · [지도](UPDATE-CHECK-4.1.6-2026-12-29.md#held-b04)
+>
 > [최신 인계](HANDOVER-2026-12-30.md) · [실사용 37개 처리표](audit/2026-12-30-live.md) · [문제별 조치와 롤백](fixes/2026-12-29-spt-416-trial.md#live-restore) · [설치 모드 317개와 기록 16,514개](INSTALLED-MODS.md)
 >
 > **5.0.1** · [대체 모드 선정](UPDATE-CHECK-2026-12-29.md#selection5) · [작업 순서와 자체 제작 우선순위](UPDATE-CHECK-2026-12-29.md#workflow5)
