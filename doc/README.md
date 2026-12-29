@@ -1,10 +1,30 @@
 # 문서 색인
 
-대상: `E:\Spt` (SPT 4.1.6, EFT 0.16.9.5.40743).
-**2026-11-11 기준 모드 305개 / 설치 기록 15,948줄** + **직접 만든 것 20개**(`src/`, 테스트 프로젝트 제외. 그중 자기 이름의 설치 자리를 가진 것 16개 — 아래 "직접 만든 모드" 절). **서버 모드 174개**(11-11 설치 시험에서 실측), **게임 플러그인 248개**(2026-11-12 17:11 기동 로그에서 실측 — `248 plugins to load`. 11차에 넣은 `SPTVRAMCleaner`·`IcebreakerOffMapGuard` 둘이 들어와 246 → 248 이 됐다).
+> **2026-12-30 · SPT 4.1.6 실사용 33개 업데이트 · 기존판 4개 유지 · 남은 실행 시험 보류**
+>
+> [최신 인계](HANDOVER-2026-12-30.md) · [실사용 37개 처리표](audit/2026-12-30-live.md) · [문제별 조치와 롤백](fixes/2026-12-29-spt-416-trial.md#live-restore) · [설치 모드 317개와 기록 16,514개](INSTALLED-MODS.md)
+>
+> **5.0.1** · [대체 모드 선정](UPDATE-CHECK-2026-12-29.md#selection5) · [작업 순서와 자체 제작 우선순위](UPDATE-CHECK-2026-12-29.md#workflow5)
+>
+> **4.1.6 유지** · [상향 48건과 보류 조건](UPDATE-CHECK-4.1.6-2026-12-29.md) · [전체 비교 CSV](audit/2026-12-29-spt-4.1.6-mods.csv)
+>
+> **4.1.6 진행 기록** · [기준 백업과 37개 배포본 검사](audit/2026-12-29-spt-4.1.6-run.md)
+>
+> **4.1.6 작업표** · [13단계 순서](UPDATE-CHECK-4.1.6-2026-12-29.md#steps37) · [공통 검증](UPDATE-CHECK-4.1.6-2026-12-29.md#checks37) · [37개 모드별 체크리스트](UPDATE-CHECK-4.1.6-2026-12-29.md#tasks37) · [최종 확인](UPDATE-CHECK-4.1.6-2026-12-29.md#finish37)
+>
+> **4.1.6 시험 후보 37건** · [충돌·중단 기준](UPDATE-CHECK-4.1.6-2026-12-29.md#risk37) · [설정·한글화](UPDATE-CHECK-4.1.6-2026-12-29.md#settings37) · [백업](UPDATE-CHECK-4.1.6-2026-12-29.md#backup37) · [롤백](UPDATE-CHECK-4.1.6-2026-12-29.md#rollback37)
+>
+> **버전·의존성 점검** · [SPT 4.1.6 설치본과 공식 5.0.1 비교](UPDATE-CHECK-2026-12-29.md) · [317개 모드별 배포 현황](audit/2026-12-29-spt-5.0.1-mods.md) · [필터용 CSV](audit/2026-12-29-spt-5.0.1-mods.csv)
+>
+> [5.0.1 의존성 103건](audit/2026-12-29-spt-5.0.1-mods.md#deps5) · [대체·자체 제작 216건](audit/2026-12-29-spt-5.0.1-mods.md#options) · [자체 프로젝트 24종](UPDATE-CHECK-2026-12-29.md#local-port)
+>
+> SPT 본체는 4.1.6을 유지했다. 아래 이전 수치와 인계는 각 작업 당시의 기록이다.
 
-> **10차까지 끝났고, 11차(성능·메모리)가 11-A 하나 들어갔다.** 차수별 결과는 [STAGE10-RESULT.md](STAGE10-RESULT.md)·[STAGE11-RESULT.md](STAGE11-RESULT.md), 계획은 [PLAN-STAGE10.md](PLAN-STAGE10.md).
-> 가장 최근 세션 인계는 [HANDOVER-2026-11-15.md](HANDOVER-2026-11-15.md)(**11-14~11-15 이틀** — 11-14 는 검사 아홉으로 재는 날이었고(922·3171 의 결속 표시가 떨어진 것, 로드 수 175/248, 옛 해제본과 견주던 검사를 고친 것), 11-15 에 **밀려 있던 업데이트 18개(15.8GB)를 전부** 올렸다. 그 사이 결함 셋을 가렸다 — **플리를 막던 상인 마커**(Moe-TradeMarker, AIOTrader 만 예외), **프리셋 화면의 유령 모델**(Combat Log 의 사망 화면 가해자 모델), **포터 격자의 겹침**(접힌 아이템을 편 크기로 그렸다 — 95→24→**0**). 체력 기준값을 SVM 값에서 출발하게 바꾸고(PMC 1,550 · 스캐브 7,011), **12차**로 고정 소프트 아머를 떼는 모드를 넣었다. 지금 서버 176 · 플러그인 250 · F12 한글화 **5,184/5,184**). 그 앞은 [HANDOVER-2026-11-13.md](HANDOVER-2026-11-13.md)(**사용자가 준 다섯 갈래를 모두 닫았다** — F12 한글화 `5,155/5,155`, 총기 부품 끊긴 참조 0 과 인게임 부착 확인, 플리 수치 불변, 레벨 잠금은 **끈 채로 두기로 결정**, 제작 모드엔 창 모양 기억과 `꾸러미로 저장`. 그 과정에서 제보 **다섯**을 고쳤다 — 마지막은 **편집기와 교환창이 서로를 몰라** 저장이 거절되던 것이다). 그 앞은 [HANDOVER-2026-11-11.md](HANDOVER-2026-11-11.md)(**성능·메모리** 한 줄기 — 게임이 스스로 적는 값으로 한 기동에 2,367 → 6,696 MB 를 쟀고, 남의 리뷰 185건 중 아이스브레이커 보고를 우리 로그의 `[PerfCensus]` 로 교차검증해 **off-map 작업을 가리는 플러그인을 만들어 넣었다**. VRAM Cleaner 설치로 11차를 시작했다). 그 앞은 [HANDOVER-2026-11-10.md](HANDOVER-2026-11-10.md)(외부 모드 업데이트 20개를 모두 올리고 서버·게임·레이드에서 쟀다. 설정·번역이 날아갈 자리 넷을 막았고 아이템 이름 한글화를 시작했다. 이어 **설치본 46 GB 와 프로필을 떠서 구글 드라이브에 올리고**, 이 저장소를 **처음으로 GitHub 원격에 올렸다**). 그 앞은 [HANDOVER-2026-11-09.md](HANDOVER-2026-11-09.md)(ProfilePorter 완료 — 파일 지우기·세부 보기 창, 격자 자리 결함, 창을 스스로 찍게 만든 `--shot`).
+대상: `E:\Spt` (SPT 4.1.6, EFT 0.16.9.5.40743).
+**2026-11-19 기준 모드 317개 / 설치 파일 16,283개**(`INSTALLED-MODS.md`, 설치 기록 `OK — 0/0`) + **직접 만든 것 24개**(`src/`, 테스트 프로젝트 제외. 그중 자기 이름의 설치 자리를 가진 것 20개 — 아래 "직접 만든 모드" 절). **서버 모드 185개**(11-19 17:05 기동 `ModLoader: 총 185 개`), **게임 플러그인 256개**(11-19 17:39 기동 `256 plugins to load`, `[Error` 1 · `[Fatal` 0). 11-11 값(305개 · 서버 174 · 플러그인 248)에서 늘어난 경위는 `INSTALLED-MODS.md` 머리말.
+
+> **15차(15-A PPES — 기존 맵의 좀비)까지 들어갔다.** 차수별 설치 목록은 [INSTALLED-MODS.md](INSTALLED-MODS.md), 12~15차 경위는 각 차수 제목에 걸린 계획·후보 문서, 10·11차 결과는 [STAGE10-RESULT.md](STAGE10-RESULT.md)·[STAGE11-RESULT.md](STAGE11-RESULT.md), 계획은 [PLAN-STAGE10.md](PLAN-STAGE10.md).
+> 가장 최근 세션 인계는 [HANDOVER-2026-11-19-3.md](HANDOVER-2026-11-19-3.md)(**오후의 PPES·좀비 세션** — 설치본과 문서 대조(버전 둘·locale 수·직접 만든 모드 절), AirdropProbe 제거, 기존 맵 좀비 후보 조사 → **15-A PPES**, 세관·인터체인지용 자체 모드 **ZombieMapInfection**, PPES 서버 페이지·인게임 한글화, 세관 레이드에서 감염자 71명 출현·공격 확인. PR #149~#153). 그 앞은 [HANDOVER-2026-11-19-2.md](HANDOVER-2026-11-19-2.md)(**TraderListView 사용자 제보 둘** — 목록에서 미조사 물건을 격자처럼 "알 수 없는 아이템"·실루엣으로 감추고, 우클릭 문맥 메뉴(조사 등)를 연다. 게임에서 확인. 오후의 PPES·좀비 작업은 PR #149~#153). 그 앞은 [HANDOVER-2026-11-19.md](HANDOVER-2026-11-19.md)(**TraderListView 실제 구매 확인** — 통화·물물교환 구매가 목록에서 되고 재고가 곧바로 준다. 레프 상자의 구매 제한 숫자가 안 주는 것은 게임 창·서버도 같아 이 모드 밖의 일이다. 설치 목록 로드 수를 서버 183 · 플러그인 256 으로 고쳤다). 그 앞은 [HANDOVER-2026-11-18-3.md](HANDOVER-2026-11-18-3.md)(**ISB 2시간 스폰·모드 페이지 일괄 점검** — ISB 맵마다 분대 4~5개를 2시간에 나눠 짰고, 서버 모드 페이지 14개를 훑어 SAIN·Lots of Loot·CCI·UltimateFlea 경제·TheBlacklist 희소 매물 다섯을 중상급/권장값으로 바꾸고 나머지는 사용자 값을 지켰다. UltimateFlea 풀이 TheBlacklist 되살림 674건을 다시 연 것을 실측했고 그대로 두기로 했다. 서버 재기동 후 반영 확인). 그 앞은 [HANDOVER-2026-11-18-2.md](HANDOVER-2026-11-18-2.md)(ProfilePorter 툴팁·창 배치·상한 4096)와 [HANDOVER-2026-11-18.md](HANDOVER-2026-11-18.md). 그 앞은 [HANDOVER-2026-11-17-2.md](HANDOVER-2026-11-17-2.md)(**14차 새 모드** — Hideout Interiors·Hideout Last Stand(첫 습격 승리)·Satellite·T Override 를 넣고, T Override PageUp 메뉴를 한글화하려고 SptKoreanConfig 에 함수 결과·인자·인스턴스 필드 바꾸기를 더했다. 좀비 모드(SPZombies + 선행 6)는 넣었다가 FogSix 안개·낮 조명으로 화면이 하얗게 날아가 뺐다. Skill Cap 100 은 Skills Extended 와 비호환이라 넣지 않았다. F12 5,475/5,475 · 지금 서버 183 · 플러그인 255). 그 앞은 [HANDOVER-2026-11-17.md](HANDOVER-2026-11-17.md)(**인게임 메뉴 F6·F7·F8·F10·F12 한글화** — F12 창이 Better BepInEx 라 틀이 영문이던 것, F6 SAIN 프리셋 화면, F8 두 편집기, F10 ImpactCue 를 메서드 범위 문자열 패치와 ko-KR 판으로 잡고 용어를 통일했다. 로그는 "전부 사용됨"이었지만 화면을 찍어 정적 생성자 글자가 남은 것을 찾아 고쳤다. F12 5,195/5,195 · 지금 서버 181 · 플러그인 252). 그 앞은 [HANDOVER-2026-11-16-2.md](HANDOVER-2026-11-16-2.md)(**서버 웹 화면 한글화** — 모드 카드 15장, 모드 페이지 안쪽 전부를 번역기 `ko-ui.js` 로 잡고 모드 순서로 다시 점검해 번역할 UI 문구 3,627 → 0. 웹에 남던 아이템 이름은 게임 locale(`SptKoreanLocale`)에 넣어 QuestCodex 미번역 849 → 75, locale 사전 `8804/8804`. 지금 서버 181 · 플러그인 252). 그 앞은 [HANDOVER-2026-11-16.md](HANDOVER-2026-11-16.md)(**프레스티지 이전 창고** — 격자 8×12·허용 목록 528 id·클라이언트 관문 둘을 떼고, 3332 Prestige Perks 가 전송 물건을 코인으로 바꿔 먹는 것을 막았다). 그 앞은 [HANDOVER-2026-11-15.md](HANDOVER-2026-11-15.md)(**11-14~11-15 이틀** — 11-14 는 검사 아홉으로 재는 날이었고(922·3171 의 결속 표시가 떨어진 것, 로드 수 175/248, 옛 해제본과 견주던 검사를 고친 것), 11-15 에 **밀려 있던 업데이트 18개(15.8GB)를 전부** 올렸다. 그 사이 결함 셋을 가렸다 — **플리를 막던 상인 마커**(Moe-TradeMarker, AIOTrader 만 예외), **프리셋 화면의 유령 모델**(Combat Log 의 사망 화면 가해자 모델), **포터 격자의 겹침**(접힌 아이템을 편 크기로 그렸다 — 95→24→**0**). 체력 기준값을 SVM 값에서 출발하게 바꾸고(PMC 1,550 · 스캐브 7,011), **12차**로 고정 소프트 아머를 떼는 모드를 넣었다. 지금 서버 176 · 플러그인 250 · F12 한글화 **5,184/5,184**). 그 앞은 [HANDOVER-2026-11-13.md](HANDOVER-2026-11-13.md)(**사용자가 준 다섯 갈래를 모두 닫았다** — F12 한글화 `5,155/5,155`, 총기 부품 끊긴 참조 0 과 인게임 부착 확인, 플리 수치 불변, 레벨 잠금은 **끈 채로 두기로 결정**, 제작 모드엔 창 모양 기억과 `꾸러미로 저장`. 그 과정에서 제보 **다섯**을 고쳤다 — 마지막은 **편집기와 교환창이 서로를 몰라** 저장이 거절되던 것이다). 그 앞은 [HANDOVER-2026-11-11.md](HANDOVER-2026-11-11.md)(**성능·메모리** 한 줄기 — 게임이 스스로 적는 값으로 한 기동에 2,367 → 6,696 MB 를 쟀고, 남의 리뷰 185건 중 아이스브레이커 보고를 우리 로그의 `[PerfCensus]` 로 교차검증해 **off-map 작업을 가리는 플러그인을 만들어 넣었다**. VRAM Cleaner 설치로 11차를 시작했다). 그 앞은 [HANDOVER-2026-11-10.md](HANDOVER-2026-11-10.md)(외부 모드 업데이트 20개를 모두 올리고 서버·게임·레이드에서 쟀다. 설정·번역이 날아갈 자리 넷을 막았고 아이템 이름 한글화를 시작했다. 이어 **설치본 46 GB 와 프로필을 떠서 구글 드라이브에 올리고**, 이 저장소를 **처음으로 GitHub 원격에 올렸다**). 그 앞은 [HANDOVER-2026-11-09.md](HANDOVER-2026-11-09.md)(ProfilePorter 완료 — 파일 지우기·세부 보기 창, 격자 자리 결함, 창을 스스로 찍게 만든 `--shot`).
 
 > 8차까지가 절차를 거친 설치고, 그 뒤 **절차 밖에서 들어온 8개**는 2026-10-28 에 설치 기록을
 > 뒤늦게 복원해 문서에 올렸다. 당시 기록이 아니라 "지금 가진 파일" 목록이다 —
@@ -38,6 +58,7 @@
 | [PLAN-STAGE8.md](PLAN-STAGE8.md) | 8차 계획 — OP·AI 동료·HUD 포팅본. 단계별 순서와 8-C 결과 절 |
 | [COMPARE-STAGE8-B.md](COMPARE-STAGE8-B.md) | 8-B 택일 3건 비교 — 설치본 설정과 후보 DLL 을 직접 열어 대조 |
 | [REVIEW-STAGE8-D.md](REVIEW-STAGE8-D.md) | 8-D 치트 표시 2개 검토 + Tushonka F12 설정 확정 |
+| [CANDIDATES-ZOMBIES.md](CANDIDATES-ZOMBIES.md) | **기존 맵에 나오는** 대체 좀비 모드 후보(2026-11-19) — SPT 에 내장된 2024 감염 이벤트가 `enabled: false` 로 꺼져 있다는 것, SVM 할로윈 스위치로는 좀비가 안 나온다는 것(역컴파일), 1순위 PPES |
 | [CANDIDATES-OP-416.md](CANDIDATES-OP-416.md) | 외부 OP 모드 목록 58개를 Forge 로 재검증한 결과 |
 | [PLAN-STAGE7.md](PLAN-STAGE7.md) / [CANDIDATES-STAGE7.md](CANDIDATES-STAGE7.md) | 7차 계획과 후보 65개 |
 | [PLAN-STAGE6.md](PLAN-STAGE6.md) | 6차 계획 — sp-mod 밖(GitHub·Nexus)까지 훑은 결과 |
@@ -51,6 +72,7 @@
 | [CANDIDATES-SOFT-ARMOR-SWAP.md](CANDIDATES-SOFT-ARMOR-SWAP.md) | **고정 소프트 아머를 떼는 모드 조사(2026-11-15)** — 설치본의 방탄판 모드 넷은 모두 탈착 가능한 판 쪽이고, 옛 후보 둘(1270·1828)은 4.1.6 이 끊겼다. 사흘 전 나온 **Armor Tweaks and Additions**(3355)의 `Soft Armor Swap` 이 그 기능이고, 받아서 설정 틀까지 본 뒤 **12차로 넣었다**(모듈 넷은 따로 끈다) |
 | [STAGE11-RESULT.md](STAGE11-RESULT.md) | **11차(성능·메모리) 결과** — 11-A VRAM Cleaner 1.1.0. 받은 바이트·md5·겹침·서버 시험(216초, 174 그대로)·기록 검사. **2026-11-12 기동으로 재어졌다** — `248 plugins to load`·`VRAMCleaner loaded!` 둘 다 확인됐고, 기대했던 F12 항목은 `.cfg` 가 생기지 않아 **아예 없다**(사전에 더할 줄도 없다) |
 | [STAGE10-RESULT.md](STAGE10-RESULT.md) | 10차 단계별 **실측 결과** — 기준선, 10-A·10-B, 설치 후 게임 기동 확인. 플러그인 수가 왜 +4 인지(라이브러리 DLL·GUID 충돌), F12 한글화 위험, 다음 단계 판정 기준에 더할 것 |
+| [plans/2026-11-17-six-mods-install-plan.md](plans/2026-11-17-six-mods-install-plan.md) | **14차(2026-11-17) 계획과 결과** — Hideout Interiors·Hideout Last Stand(첫 습격 승리)·Satellite(+포트 맵 4)·T Override(PageUp 메뉴 한글화, LootNet.Fika 를 꺼야 켜진다)를 넣었다. **SPZombies(선행 6 + 맵)는 넣었다가 뺐다** — 좀비 맵이 FogSix 안개·낮 조명으로 하얗게 날아갔다(§15). **Skill Cap 100 은 Skills Extended 제작자가 비호환을 밝혀 넣지 않았다.** 매니페스트 `download/manifest-stage14.json` |
 | [PLAN-STAGE10.md](PLAN-STAGE10.md) | 위 두 후보 문서를 **순차 설치·시험 계획**으로 묶은 것 — 설치 전 결정(10-0, 전부 끝남), 부착물 호환 단독 단계(10-A), 넣는 모드 121개를 17단계로. 단계마다 통과·멈춤 판정과 되돌리기를 적었다. 차수가 10인 이유는 생성기의 9차가 "절차 밖에서 들어온 것"에 이미 쓰여서다 |
 
 ## 사고와 수정 기록
@@ -99,7 +121,8 @@ PIT Fireteam 의 포크. 다른 런처 프로필을 팀원으로 쓴다. **이 �
 | --- | --- |
 | [SERVER-WEB-KOREAN.md](SERVER-WEB-KOREAN.md) | 서버 웹 설정창(SIC) 한글 로케일 |
 | [REVIEW-KOREAN-LOCALIZATION.md](REVIEW-KOREAN-LOCALIZATION.md) | **F12 밖의 한글화 범위 검토** — 모드 메뉴·퀘스트·이벤트·장비·대사. 서버가 실제로 내려주는 `kr` locale 61,125항목을 재어 **영문 산문 18,798항목 / 208만 자**를 확인했고, 퀘스트가 왜 1순위인지·아이템 설명은 왜 번역해도 안 보이는지·ISB 자막은 파일만 넣으면 되는지를 실측으로 적었다. 권하는 단계와 먼저 정할 것도 있다 |
-| [HANDOVER-2026-11-15.md](HANDOVER-2026-11-15.md) | **2026-11-15 세션 인계 (최신)** — 11-14~11-15 이틀. 검사 아홉으로 재고, **업데이트 18개를 전부** 올리고, 결함 셋(상인 마커 플리 차단 · 유령 모델 · 포터 격자 접힘)을 가려 고쳤다. 체력 기준값을 SVM 쪽으로 옮기고 12차(소프트 아머 탈착)를 넣었다. **내가 두 번 틀린 기록**도 함께 적었다 |
+| [HANDOVER-2026-11-19-3.md](HANDOVER-2026-11-19-3.md) | **2026-11-19 오후 세션 인계 (최신)** — 설치본·문서 대조, AirdropProbe 제거, 15-A PPES 와 ZombieMapInfection(기존 맵·세관·인터체인지 좀비), PPES 서버 페이지·인게임 한글화, 세관 레이드 감염자 71명 확인. 11-16 ~ 11-19-2 인계는 위 머리말 줄에 차례로 있다 |
+| [HANDOVER-2026-11-15.md](HANDOVER-2026-11-15.md) | **2026-11-15 세션 인계** — 11-14~11-15 이틀. 검사 아홉으로 재고, **업데이트 18개를 전부** 올리고, 결함 셋(상인 마커 플리 차단 · 유령 모델 · 포터 격자 접힘)을 가려 고쳤다. 체력 기준값을 SVM 쪽으로 옮기고 12차(소프트 아머 탈착)를 넣었다. **내가 두 번 틀린 기록**도 함께 적었다 |
 | [HANDOVER-2026-11-13.md](HANDOVER-2026-11-13.md) | **2026-11-13 세션 인계** — 사용자가 준 다섯 갈래(한글화·총기 부품·플리 충돌·레벨 제한·제작 모드)를 **모두 닫고**, 그 과정에서 나온 제보 넷을 고쳤다. F12 `5,155/5,155`, 가방 안의 것도 스태시 교환으로 건너가고, 편집기에 `꾸러미로 저장` 이 생겼다. **탄 20발의 출처**(스태시 교환)까지 밝혀 고쳤고, 남은 것은 그 **인게임 확인** 하나 |
 | [HANDOVER-2026-11-11.md](HANDOVER-2026-11-11.md) | **2026-11-11 세션 인계** — 성능·메모리. 후보 조사(751개 전수 훑기) → 메모리 실측(게임이 적는 값으로 2,367 → 6,696 MB) → VRAM Cleaner 설치(11-A) → 남의 리뷰 185건 교차검증 → 아이스브레이커 off-map 작업을 가리는 플러그인 작성·설치. 값을 치르고 배운 것 여섯, 다음에 집을 거리 여덟 |
 | [HANDOVER-2026-11-10.md](HANDOVER-2026-11-10.md) | **2026-11-10 세션 인계** — 외부 모드 업데이트 20개(U-A~U-H)를 모두 올렸다. 업데이트가 설정·번역을 날리는 자리 넷, 한글 사전이 다른 모드의 꾸밈을 지우던 결함, 더한 도구 다섯, 값을 치르고 배운 것 여섯 |
@@ -111,8 +134,8 @@ PIT Fireteam 의 포크. 다른 런처 프로필을 팀원으로 쓴다. **이 �
 | [HANDOVER-2026-11-06.md](HANDOVER-2026-11-06.md) | 2026-11-06 세션 인계 — 10차 완료, F12 한글화 전수, 설치본 감사, **게임 DB 퀘스트 네 묶음 한글화 완료**, 남은 미확정 |
 | [HANDOVER-2026-10-26.md](HANDOVER-2026-10-26.md) | 2026-10-26 세션 인계 |
 | [../src/SptKoreanConfig/README.md](../src/SptKoreanConfig/README.md) | F12 설정 창 한글화 플러그인 |
-| [../src/SptKoreanLocale/README.md](../src/SptKoreanLocale/README.md) | **게임 DB locale 한글화 서버 모드** — 지금 **사전 19개 / 8,468항목**이다(2026-11-12 실측 — 봇 역할 이름 23 · BTR 대화 44 · 아이템 이름 406(바닐라 28 · ISB 계열 378) · 퀘스트 이름 1,243 · 목표 3,482 · 설명 1,526 · 대사·메일 1,744). **사전에 값을 직접 쓰면 날아가는 실측**, `LazyLoad.AddTransformer` 로 가는 이유, **나중에 등록한 변환기가 이긴다**는 것(ExpandedTaskText 가 `int.MaxValue` 를 쓴다), 다시 펴낼 때 기준이 `en` 이어야 하는 이유, 묶음을 병렬로 나눠 번역할 때의 검사가 여기 있다 |
-| [../src/PluginLocales/README.md](../src/PluginLocales/README.md) | **모드 폴더 안에 넣는 한국어 locale 4개 (338항목)** — ISB 무전·방송 자막 222줄, 보관함 정렬 창, 위시리스트 확장, 주변 아이템 패널. 네 모드가 각각 어떻게 locale 코드를 고르는지 역컴파일로 확인한 표와, **모드 업데이트에 날아가므로 다시 넣는** 절차 |
+| [../src/SptKoreanLocale/README.md](../src/SptKoreanLocale/README.md) | **게임 DB locale 한글화 서버 모드** — 지금 **사전 22개 / 9,355항목**이다(2026-11-19 소스 기준, PPES 이벤트 퀘스트 546 포함 — 봇 역할 이름 23 · BTR 대화 44 · 아이템 이름 742(바닐라 28 · ISB 계열 378 · QuestCodex 퀘스트 아이템 336) · 퀘스트 이름 1,243 · 목표 3,482 · 설명 1,526 · 대사·메일 1,744). **사전에 값을 직접 쓰면 날아가는 실측**, `LazyLoad.AddTransformer` 로 가는 이유, **나중에 등록한 변환기가 이긴다**는 것(ExpandedTaskText 가 `int.MaxValue` 를 쓴다), 다시 펴낼 때 기준이 `en` 이어야 하는 이유, 묶음을 병렬로 나눠 번역할 때의 검사가 여기 있다 |
+| [../src/PluginLocales/README.md](../src/PluginLocales/README.md) | **모드 폴더 안에 넣는 한국어 locale 5개 (1,647항목)** — ISB 무전·방송 자막 222줄, 보관함 정렬 창, 위시리스트 확장, 주변 아이템 패널, ImpactCue F10 설정 창(1,309). 모드마다 각각 어떻게 locale 코드를 고르는지 역컴파일로 확인한 표와, **모드 업데이트에 날아가므로 다시 넣는** 절차 |
 | [../src/GridWindowScroll/README.md](../src/GridWindowScroll/README.md) | 가방·상자 내부 인벤 창을 화면 안에 가두는 플러그인 (보이는 칸 수 제한 + 스크롤) |
 | [../src/StackUnify/README.md](../src/StackUnify/README.md) | 최대 스택 크기를 한 곳에서 정하는 서버 모드. **`PostLoad` 단계가 클라이언트에 닿는다는 실측**도 여기 있다 |
 
@@ -121,22 +144,27 @@ PIT Fireteam 의 포크. 다른 런처 프로필을 팀원으로 쓴다. **이 �
 
 ## 직접 만든 모드 (`src/`)
 
-**20개**(테스트 프로젝트 제외). 그중 **자기 이름의 설치 자리를 가진 것이 16개**다 —
-2026-11-12 실측으로 `BepInEx\plugins\` 에 8개(AirdropCaller · AirdropProbe ·
+**24개**(테스트 프로젝트 제외, 여러 조각인 AirdropCaller·ProfilePorter·PrestigeStashRelax 는 하나로,
+`ServerWebUiKorean` 은 ModCardKorean 에 묶어 센다). 그중 **자기 이름의 설치 자리를 가진 것이 20개**다 —
+2026-11-19 실측으로 `BepInEx\plugins\` 에 9개(AirdropCaller ·
 DynamicMapsFactionMarkers · GogglesWheel · GridWindowScroll · IcebreakerOffMapGuard ·
-SptKoreanConfig · SptTeamManager), `user\mods\` 에 10개(AirdropCaller · HelmetSlotUnion ·
-ProfilePorter · ScavRaidWaves · SlotCategoryRelax · SptKoreanLocale ·
-SptTeamManager-ServerMod · SlotFilterSweep · StackUnify · WebConfigBridge)이고, AirdropCaller 와 STM 은
-양쪽에 걸쳐 있어 모드로는 16개다. `AirdropCaller.exe`·`ProfilePorter.exe` 는 설치본 루트에 선다.
+PrestigeStashRelax · SptKoreanConfig · SptTeamManager · TraderListView), `user\mods\` 에 14개(AirdropCaller ·
+HelmetSlotUnion · ModCardKorean · PrestigeStashRelax · PrestigeTransferKeep · ProfilePorter · ScavRaidWaves ·
+SlotCategoryRelax · SlotFilterSweep · SptKoreanLocale · SptTeamManager-ServerMod · StackUnify ·
+WebConfigBridge · ZombieMapInfection)이고, AirdropCaller·PrestigeStashRelax·STM 은 양쪽에 걸쳐 있어 모드로는 20개다(AirdropProbe 는 같은 날 지웠고 ZombieMapInfection 을 더했다).
+`AirdropCaller.exe`·`ProfilePorter.exe` 는 설치본 루트에 선다.
 `PluginLocales`·`ServerWebKorean` 은 자기 폴더 없이 **남의 모드 폴더와 서버 웹에 파일로** 들어가고,
-`CompatToggle` 은 지금 설치본에 없다.
+`CompatToggle`·`AirdropProbe` 는 지금 설치본에 없다.
 
 | 모드 | 무엇 | 설계·계획 |
 | --- | --- | --- |
 | **SptTeamManager (STM)** | PIT Fireteam 포크. 다른 런처 프로필을 팀원으로 | [인계](STM-HANDOVER.md) · [설계](specs/2026-10-31-spt-team-manager-design.md) · 계획 [1](plans/2026-10-31-spt-team-manager-plan-1-foundation.md)·[2](plans/2026-11-01-spt-team-manager-plan-2-raid.md)·[3](plans/2026-11-02-spt-team-manager-plan-3-gear-editing.md)·[4](plans/2026-11-02-stm-plan4-kit-loadouts.md)·[5](plans/2026-11-03-stm-plan5-gear-parity.md)·[6](plans/2026-11-06-stm-plan6-accrual-and-stash-transfer.md) · [대조표](specs/2026-11-04-stash-parity-checklist.md) · [조사](specs/2026-11-04-stash-operations-survey.md) · [사망 관문](specs/2026-11-04-death-strip-gate.md) · [편집기 여섯](specs/2026-11-06-stm-six-checks.md) · [전적 대응표](specs/2026-11-07-stm-raid-tally-mapping.md) · [제거 조사](specs/2026-11-04-allinweapon-removal-survey.md) |
 | **AirdropCaller** | 외부 창으로 보급을 부른다(`.Server`+`.Plugin`+`.App` 세 조각) | [설계](specs/2026-10-28-airdrop-caller-design.md) · [1단계](specs/2026-10-29-airdrop-stage1-findings.md) · [2단계](specs/2026-10-29-airdrop-stage2-result.md) |
-| `AirdropProbe` | 보급 지점 측정기. AirdropCaller 1단계용 | 위 설계 §7.9 |
+| `AirdropProbe` | 보급 지점 측정기 + 드롭 시험(0.3.1). AirdropCaller 1단계용 — 둘 다 확인을 마쳐 **2026-11-19 에 지웠다**(지금 설치본에 없다) | 위 설계 §7.9 · [1단계](specs/2026-10-29-airdrop-stage1-findings.md) |
 | **ProfilePorter** | 프로필 사이로 물건을 베낀다 — 격자로 골라 우편으로 보낸다(`.Server`+`.App` 두 조각) | [설계](specs/2026-11-08-profile-porter-design.md) · [인계](HANDOVER-2026-11-09.md) |
+| `PrestigeStashRelax` | 프레스티지 **이전 창고**의 격자·품목을 넓힌다(서버 `PrestigeStashRelax` + 게임 `PrestigeStashRelaxClient` 두 조각) | [설계](specs/2026-11-15-prestige-stash-relax-design.md) · [계획](plans/2026-11-15-prestige-mods-install-plan.md) |
+| `PrestigeTransferKeep` | 3332 Prestige Perks 가 전송 물건을 코인으로 바꾸는 것을 되돌린다 | [INSTALLED-MODS](INSTALLED-MODS.md) "다른 경로로 설치된 것" |
+| `ModCardKorean` | 서버 웹 첫 화면 모드 카드와 웹 화면 한글화(`ServerWebUiKorean` 의 `ko-ui.js` 를 함께 싣는다) | [모드 페이지 검토](REVIEW-MOD-PAGE-KOREAN.md) · [웹 UI 감사](AUDIT-WEB-UI-KOREAN-2026-11-16.md) |
 | `SptKoreanConfig` | F12 설정 창 한글화 | [README](../src/SptKoreanConfig/README.md) |
 | `SptKoreanLocale` | 게임 DB locale 한글화 | [README](../src/SptKoreanLocale/README.md) · [범위 검토](REVIEW-KOREAN-LOCALIZATION.md) · [아이템 범위](specs/2026-11-06-item-locale-scope.md) · [계획](plans/2026-11-02-korean-localization-plan.md) |
 | `PluginLocales` | 모드 폴더에 넣는 한국어 locale 4개 | [README](../src/PluginLocales/README.md) |
@@ -145,11 +173,13 @@ SptTeamManager-ServerMod · SlotFilterSweep · StackUnify · WebConfigBridge)이
 | `GogglesWheel` | 야시경·실드 휠 | [설계](specs/2026-10-30-goggles-wheel-design.md) · [계획](plans/2026-10-30-goggles-wheel-plan.md) |
 | `DynamicMapsFactionMarkers` | 지도에 세력 표시 | [설계](specs/2026-10-30-dynamicmaps-faction-markers-design.md) · [계획](plans/2026-10-30-dynamicmaps-faction-markers-plan.md) · [세력 조사](specs/2026-10-30-faction-identification-survey.md) |
 | `GridWindowScroll` | 가방·상자 창을 화면 안에 가둔다 | [README](../src/GridWindowScroll/README.md) |
+| `TraderListView` | 상인 화면 격자↔목록 전환·가격·이름·재고·등급 정렬, EDIT ASSORTS 겹침 해소 | [README](../src/TraderListView/README.md) · [설계](specs/2026-11-18-trader-list-view-design.md) · [계획](plans/2026-11-18-trader-list-view-plan.md) |
 | `StackUnify` | 최대 스택을 한 곳에서 정한다 | [README](../src/StackUnify/README.md) |
 | `HelmetSlotUnion`·`SlotCategoryRelax` | 슬롯 필터를 넓힌다(STM 편집기가 기댄다) | STM 인계 불변식 9 |
 | `SlotFilterSweep` | 칸 필터에서 **없는 부품 id** 를 걷어낸다(기본은 세기만) | [감사](REVIEW-MODS-AUDIT-2026-11-12.md) |
 | `ScavRaidWaves` | 스캐브 레이드 웨이브 | — |
 | `WebConfigBridge` | 서버 웹 설정 다리 | — |
+| `ZombieMapInfection` | 할로윈 좀비의 맵별 감염률 — 세관·인터체인지에도 나오게(15-A PPES 와 함께) | [README](../src/ZombieMapInfection/README.md) · [후보·설치](CANDIDATES-ZOMBIES.md) |
 | `CompatToggle` | 호환 토글(**지금 설치본에 없다**) | [설계](specs/2026-10-26-compat-toggle-design.md) · [계획](plans/2026-10-26-compat-toggle-plan.md) |
 
 그 밖의 조사 문서: [F12 메뉴 검토](specs/2026-10-26-f12-menu-review.md) ·

@@ -3,7 +3,8 @@
   "name": "ORBIT 봇 두뇌 (ORBIT)",
   "sections": {
     "01. Essentials": "01. 기본",
-    "02. Authoring tools": "02. 편집 도구"
+    "02. Authoring tools": "02. 편집 도구",
+    "Diagnostics storage": "진단 자료 보관"
   },
   "settings": {
     "01. Essentials/Server config": {
@@ -37,6 +38,18 @@
     "02. Authoring tools/Last door capture": {
       "name": "마지막 문 잡기 결과",
       "desc": "마지막으로 문을 잡은 결과다."
+    },
+    "Diagnostics storage/Automatic cleanup": {
+      "name": "자동 정리",
+      "desc": "레이드 밖에서 오래된 진단 자료를 ZIP으로 압축하고 검증한다. 간소화한 로그와 다시 보기 기록은 그대로 유지한다. 정리에서 제외할 자료는 protected 하위 폴더에 둔다."
+    },
+    "Diagnostics storage/Recent raids to keep": {
+      "name": "그대로 둘 최근 레이드 수",
+      "desc": "최근 레이드 중 이 개수만큼은 용량을 초과해도 파일을 전부 보관한다."
+    },
+    "Diagnostics storage/Storage limit GB": {
+      "name": "보관 용량 한도(GB)",
+      "desc": "모드별 진단 자료의 최대 용량이다. 1GB는 10억 바이트다. 오래된 검증 완료 압축 파일부터 지우고 최근 레이드, 보호 자료와 .keep 표시 파일을 우선 보존한다. 보관 기간 제한은 없다."
     }
   }
 }
