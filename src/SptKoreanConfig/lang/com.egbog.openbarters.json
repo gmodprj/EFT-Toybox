@@ -1,0 +1,17 @@
+{
+  "guid": "com.egbog.openbarters",
+  "name": "물물교환 대체품 (OpenBarters)",
+  "sections": {
+    "Pricing": "교환 가격"
+  },
+  "settings": {
+    "Pricing/Substitute price multiplier": {
+      "name": "대체품 가격 배율",
+      "desc": "요구 칸에 놓은 필요 물품은 요구 수량까지 도감 가격으로 계산한다. 초과분과 다른 물품은 상인의 판매 탭 가격으로 계산한다. 부족한 부분에만 배율을 적용한다. 1이면 할증이 없고 1.5이면 50%를 더 받는다."
+    },
+    "Pricing/Minimum barter value": {
+      "name": "최소 교환 가치",
+      "desc": "받을 물품의 도감 가격을 기준으로 최저 교환 가치를 정한다. 0이면 제한이 없고 50%이면 도감 가격의 절반이다. 그다음 대체품 가격 배율을 적용한다."
+    }
+  }
+}

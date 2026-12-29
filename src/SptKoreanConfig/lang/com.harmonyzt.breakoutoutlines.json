@@ -75,6 +75,26 @@
     "4. Debug/Debug Logging": {
       "name": "진단 기록",
       "desc": "보통은 꺼 둔다. 꼭 필요할 때만 켠다 — 성능 문제가 생길 수 있다."
+    },
+    "1. General/Skill-Based Outlines": {
+      "name": "지각 스킬에 따른 윤곽 거리",
+      "desc": "지각 스킬 레벨에 따라 윤곽이 보이는 거리를 계산한다."
+    },
+    "2. Visuals/Wishlist Color": {
+      "name": "위시리스트 물건 색",
+      "desc": "바닥에 놓인 내 위시리스트 물건의 윤곽 색이다. 투명도는 ‘물건 윤곽 색’ 설정을 따른다."
+    },
+    "2. Visuals/Quest Color": {
+      "name": "퀘스트 물건 색",
+      "desc": "바닥에 놓인 퀘스트 물건의 윤곽 색이다. All Quests Checkmarks와 Lightweight Quest Checkmarks가 찾은 물건도 포함한다. 투명도는 ‘물건 윤곽 색’ 설정을 따른다."
+    },
+    "2. Visuals/Interior Tint": {
+      "name": "윤곽 안쪽 색 농도",
+      "desc": "바닥 물건과 보관함의 안쪽을 윤곽과 같은 색으로 채운다. 값이 클수록 색이 진해진다."
+    },
+    "2. Visuals/Interior Shimmer": {
+      "name": "윤곽 안쪽 반짝임",
+      "desc": "천천히 지나가는 빛의 가장 밝은 부분에서 색이 얼마나 더 진해질지 정한다. 0으로 두면 반짝임 없이 일정하게 보인다."
     }
   }
 }

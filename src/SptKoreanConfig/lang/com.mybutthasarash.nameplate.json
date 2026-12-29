@@ -1,0 +1,13 @@
+{
+  "guid": "com.mybutthasarash.nameplate",
+  "name": "이름표 (Name Plate)",
+  "sections": {
+    "Developer icon": "개발자 아이콘"
+  },
+  "settings": {
+    "Developer icon/Errors open the console": {
+      "name": "오류 시 콘솔 열기",
+      "desc": "개발자 아이콘을 쓰는 프로필에서 오류가 날 때마다 콘솔을 연다. 끄면 아이콘은 그대로 두고 콘솔만 자동으로 열리지 않는다."
+    }
+  }
+}
