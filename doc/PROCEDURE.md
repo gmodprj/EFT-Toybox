@@ -12,6 +12,8 @@
 | `extracted/<stage>/` | 압축 해제본. 설치 원본 (`<modId>__<이름>/` 아래가 `E:\Spt` 기준 경로) | 제외 |
 | `backup/` | 원본 설정, 단계별 프로필 백업, SVM 프리셋 백업 | 제외 (프로필 포함) |
 
+**2026-12-31 정리 완료** · 위 세 폴더는 비워 두었다. 이전 배포본이나 프로필이 필요하면 [Google Drive 백업 내역](#drive-backup)에서 묶음을 고르고 [별도 폴더에 복원](#drive-restore)한다. 실사용 `E:\Spt`는 유지했다. 복원 시험·게임 및 서버 기동·모드 테스트·패치 제작은 계속 보류한다.
+
 ## 1. 후보 조회
 
 1. 모드 id 찾기: `node tools/search-mods.mjs "검색어" ...` (이름·소개 퍼지 검색)
@@ -86,10 +88,79 @@
 
 ## 5. 되돌리기
 
+아래 경로는 자료를 복원한 위치를 기준으로 읽는다. **12월 30일 업데이트 33개**는 기존 파일도 교체했으므로 설치 기록만 보고 삭제하지 않는다. [Drive 자료 복원](#drive-restore) 후 [실사용본 복구 절차](fixes/2026-12-29-spt-416-trial.md#live-restore)를 따른다.
+
 - 모드 하나: 해당 `doc/install-records/installed-<Tag>.txt`에 적힌 파일만 `E:\Spt`에서 삭제.
 - 결속 모드를 이미 플레이한 뒤 제거: 해당 단계 이전 프로필 백업(`backup/profiles-before-*`)으로 복원해야 함.
 - 전체 초기화: `backup/clean-2026-10-24`(BepInEx·서버 설정·doorstop 원본) + 설치 기록 전체 삭제.
 - SVM 프리셋: `backup/svm-presets/`.
+
+<a id="drive-backup"></a>
+## Google Drive 백업과 로컬 정리 · 2026-12-31
+
+**보관 위치** · [SPT-Mods-Backup](https://drive.google.com/drive/folders/1ya_Te8bbUEDX1JufWnlvrjcy6mE0NShK) → [SPT-4.1.6_2026-12-30](https://drive.google.com/drive/folders/12CvaETj7CHVizanKRNPOj4szZkzhXdRH) · 프로필과 DB가 포함된 비공개 폴더다. 소유자 계정으로 연다.
+
+[완료 기록](https://drive.google.com/file/d/1-vH0s_OBuMA4BuXGPYjjvBkYJlX5H2TG/view) · [백업 목록](https://drive.google.com/file/d/1t-U43b9VbzPrbCchf_tbcN5NDDLC_syN/view) · [다운로드 원본 목록](https://drive.google.com/file/d/1mno3Dpa-dmqXnIOig5Iu_P7-ytLNoFC3/view)
+
+12월 30일 수집한 `E:\Spt_Mods` 자료의 전송과 검증을 12월 31일 12:31 KST에 마쳤다. `rclone` 로그인 제한으로 Google Drive 연결 도구를 사용했다. [11월 설치본 추출](EXPORT-2026-11-10.md)과 보관 범위가 다르다. 이번 백업에 현재 실사용 `E:\Spt` 전체와 Git 저장소 전체는 포함하지 않았다.
+
+| 정리한 폴더 | 원본 파일 | 원본 용량 | Drive 묶음 번호와 내용 |
+| --- | ---: | ---: | --- |
+| `downloads/` | 480개 | 77.52 GiB | 01·02 구버전, 05 나머지 배포본과 목록 |
+| `extracted/` | 19,595개 | 75.14 GiB | 03 구버전 해제본, 06 나머지 해제본 |
+| `backup/` | 139,983개 | 254.57 GiB | 04·07 이전 백업, 08 적용 전 자료와 적용 기록, 09 기준 사본, 10 시험 사본 |
+| **합계** | **160,058개** | **407.23 GiB** | **85개 ZIP, 266.79 GiB** |
+
+- 배포 압축 파일 401개는 현재판 317개, 보류 4개, 미설치 9개, 구버전 71개다. 정리 전 파일명과 상대 경로는 `downloads-2026-12-30.csv`에 있다.
+- 단일 ZIP 5개와 분할 ZIP 80개(총 2,797조각)의 크기와 SHA-256을 대조했다. 각 묶음의 원본과 중복 참조를 확인한 뒤 로컬 파일과 전송용 임시 압축본을 정리했다. 세 폴더의 내용은 모두 비었고 E 드라이브 여유 공간은 완료 당시 525.91 GiB였다.
+- `BACKUP-INDEX.json`은 묶음별 해시와 의존 목록이다. 전송 완료 근거는 `BACKUP-COMPLETE-2026-12-31.txt`다. 실제 복원과 기동은 수행하지 않았다.
+
+<a id="drive-restore"></a>
+## Drive 자료를 새 폴더에 복원하는 방법
+
+**자료 복원과 실사용 롤백은 별도 단계다.** 아래는 추후 복원 요청이 있을 때 사용할 절차다. [복원 안내서](https://drive.google.com/file/d/191njY74yAAGIvl-2h2yz0ukBubT9wOTq/view)와 [Restore-SPT.ps1](https://drive.google.com/file/d/1jsZDqg_12Civ9QcXARAUS3KQvp7GEN5W/view)은 [백업 폴더](https://drive.google.com/drive/folders/12CvaETj7CHVizanKRNPOj4szZkzhXdRH) 최상위에 있다.
+
+### 1. 필요한 묶음 선택
+
+부분 복원은 `BACKUP-INDEX.json`에서 대상 `packages[].name`을 찾고, 각 `requires`에 적힌 ZIP의 의존 목록까지 따라가며 중복을 제외해 받는다. 예를 들어 `09-base-001.zip`에 해당하는 Drive 폴더는 `09-base-001-parts/`다.
+
+| 목적 | 함께 받을 묶음 |
+| --- | --- |
+| 백업한 세 폴더 전체 | 01~10의 85개 전부 |
+| 다운로드만 | 01·02·05 전체 25개. 37개 후보의 `manifest-37.json`은 `05-downloads-010`에 있다. |
+| 33개 업데이트 직전 복귀점과 적용 기록 | `08-pre-live` 2개와 `09-base` 29개, 08이 참조하는 03·06·07의 16개까지 총 47개 |
+| 과거 시험본 전체 | `10-test` 3개와 `09-base` 29개. `test/`와 `held-*/`는 실사용 복구에 쓰지 않는다. |
+
+33개 업데이트 직전 복귀점에 필요한 **추가 16개**는 `03-unpacked-old`의 001·003·004·006·007, `06-unpacked`의 001·002·003·004·006·008·009·010·011·013, `07-other-backups-001`이다. 47개 묶음의 다운로드 용량은 약 154.60 GiB다.
+
+전체 복원 시 내려받은 파일 약 266.79 GiB, 조립할 ZIP 약 266.39 GiB, 복원 결과 약 407.23 GiB가 필요하다. 한 드라이브에 모두 두면 약 940.42 GiB에 파일 시스템 여유 공간과 Drive가 만든 외부 ZIP 공간을 더 잡는다.
+
+### 2. 다운로드와 실행
+
+1. 선택한 묶음과 `Restore-SPT.ps1`, `BACKUP-INDEX.json`을 같은 상위 폴더에 둔다. Drive가 다운로드용으로 만든 외부 ZIP만 먼저 푼다. `01-previous-*.zip`은 그대로 두고, 각 `*-parts/` 안에 `parts.json`과 `.zip.001`부터 마지막 조각까지 원래 이름대로 모은다. 조각별로 압축을 풀지 않는다.
+2. **PowerShell 7**에서 내려받은 상위 폴더로 이동한다. 아래 두 파일의 해시를 표와 대조한다. 단일 ZIP은 `BACKUP-INDEX.json`의 해당 `sha256`과 비교한다.
+
+```powershell
+Get-FileHash -LiteralPath .\BACKUP-INDEX.json -Algorithm SHA256
+Get-FileHash -LiteralPath .\Restore-SPT.ps1 -Algorithm SHA256
+```
+
+| 파일 | SHA-256 |
+| --- | --- |
+| `BACKUP-INDEX.json` | `2E10D2351C3FA7AA3B6DC1CC64DED19AF1E20578AC6065028CCE957CDB5D5CD9` |
+| `Restore-SPT.ps1` | `21FBC5E92615CF6D092C71616E039DBCCD1D7544F51F5BF71D0930350A59FC91` |
+
+해시가 일치하면 목적지를 다운로드 폴더 밖에 있는 **아직 존재하지 않는 새 경로**로 지정한다. `E:\Spt`나 기존 작업 폴더에 덮어쓰지 않는다.
+
+```powershell
+.\Restore-SPT.ps1 -Destination 'D:\SPT-Restore-2026-12-30'
+```
+
+### 3. 복원 결과 확인
+
+- 스크립트가 조각을 순서대로 합치고 조각·조립 ZIP·복원 파일의 SHA-256을 확인한다. 전체 복원의 완료 표시는 `Full snapshot restored.`이며, 파일 160,058개(437,261,019,296바이트), 하위 폴더 25,552개, 중복 참조 20,831개가 기준이다.
+- 일부만 받으면 `Partial restore` 경고가 나올 수 있다. 전체 복원 중 이 경고가 뜨거나 해시 오류·참조 누락이 있으면 적용을 멈춘다. 목록에서 빠진 묶음과 손상된 조각을 확인하고 새 목적지에 다시 복원한다.
+- 예시의 복귀점은 `D:\SPT-Restore-2026-12-30\backup\416-1229\`다. `live-1230/manifest.json`은 적용 전후 해시와 순서, `before-live-1230/state.json`은 원본 위치를 담는다. `base/`와 `before-live-1230/data/`는 **33개 적용 전** 자료다. 현재 프로필·DB·설정을 별도 보존한 뒤 [실사용본 복구 절차](fixes/2026-12-29-spt-416-trial.md#live-restore)에서 경로별로 판단한다.
 
 ## SVM 메모
 

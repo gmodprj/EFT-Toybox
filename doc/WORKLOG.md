@@ -1,5 +1,19 @@
 # 작업 이력
 
+## 2026-12-31 · Google Drive 백업 검증과 로컬 정리 완료
+
+[인수인계](HANDOVER-2026-12-30.md#drive-handover) · [보관 위치·폴더별 집계](PROCEDURE.md#drive-backup) · [전체·부분 복원 방법](PROCEDURE.md#drive-restore) · [완료 기록](https://drive.google.com/file/d/1-vH0s_OBuMA4BuXGPYjjvBkYJlX5H2TG/view)
+
+12월 30일 수집한 자료를 비공개 `SPT-Mods-Backup/SPT-4.1.6_2026-12-30/`에 보관했다. `rclone` 로그인 제한으로 Drive 연결 도구를 사용했다. 단일 ZIP 5개와 분할 ZIP 80개(2,797조각), 총 266.79 GiB를 검증했다. 크기·SHA-256과 중복 파일 참조 20,831건을 대조했다.
+
+묶음별 검증 후 `E:\Spt_Mods`의 `downloads/`, `extracted/`, `backup/` 원본 160,058개(407.23 GiB)와 임시 압축본을 정리했다. 12:31 KST에 세 폴더가 비었고 미완료 묶음이 없음을 확인했다. E 드라이브 여유 공간은 525.91 GiB였다. 실사용본은 변경하지 않았다. 실제 복원·모드 시험·패치 제작은 계속 보류한다.
+
+## 2026-12-30 · 실사용 33개 반영 후 SPT 5.0.1 재조사
+
+[비교 보고서](UPDATE-CHECK-2026-12-29.md#live33) · [모드별 대응표](audit/2026-12-29-spt-5.0.1-mods.md#live33) · [317행 CSV](audit/2026-12-29-spt-5.0.1-mods.csv) · [자체 패치 우선순위](UPDATE-CHECK-2026-12-29.md#patch-priority)
+
+외부 317개 중 5용 검증 통과 102개(94+8), 검증 실패 2개, 미등록 201개, 404·애드온·외부 12개로 갱신했다. #2554가 5용에 추가됐다. 반영판 33개 중 19개는 5용 후보가 있으며 동일 번호 7개도 빌드가 다르다. 5용 의존성 104개, Forge 대체 후보 51개와 실사용 변경분을 대조했다. 변경 없는 4.1.6 의존성은 호출 제한으로 이전 자료를 유지했다. 설치·실행 시험·패치 제작 없이 문서만 변경했다.
+
 ## 2026-12-30 · 기존판 유지 4개 후속 조사
 
 [설정·한글 보존과 대체 방안](UPDATE-CHECK-4.1.6-2026-12-29.md#held416) · [인계](HANDOVER-2026-12-30.md#held-handover) · [증상별 진단](fixes/2026-12-29-spt-416-trial.md#held-diagnosis)
