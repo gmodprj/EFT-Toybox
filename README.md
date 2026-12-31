@@ -3,13 +3,15 @@
 `E:\Spt`에 설치한 SPT 4.1.6(Single Player Tarkov) 모드의 관리 폴더. 모드를 **덮어쓰지 않고** 넣고,
 무엇이 어디로 들어갔는지 파일 단위로 적어 두고, 되돌릴 수 있게 하는 것이 목적이다.
 
-**2026-11-11 기준 모드 305개 / 설치 기록 15,948줄. 서버 모드 174개 · 게임 플러그인 246개**(그 뒤 자체 플러그인 둘을 넣었고 게임을 켜지 않아 아직 재지 않았다 — 다음 기동에 248).
+**2026-12-31 기준** · [실사용 모드 317개, 설치 기록 16,514개](doc/audit/2026-12-30-live.md). 33개 업데이트를 반영하고 4개는 기존판을 유지했다. 추가 시험과 패치 제작은 보류 중이다.
+
+**[Google Drive 백업 완료](doc/PROCEDURE.md#drive-backup)** · `SPT-Mods-Backup/SPT-4.1.6_2026-12-30/`에 85개 ZIP(266.79 GiB)을 보관했다. 검증 후 관리 폴더의 원본 160,058개(407.23 GiB)를 정리했다. 실사용 `E:\Spt`는 유지했다. [전체·부분 복원 방법](doc/PROCEDURE.md#drive-restore)
 
 - 설치된 모드: [doc/INSTALLED-MODS.md](doc/INSTALLED-MODS.md) (목록, 자동 생성), [doc/MODS-GUIDE.md](doc/MODS-GUIDE.md) (무엇을 하는 모드인지)
-- 작업 이력: [doc/WORKLOG.md](doc/WORKLOG.md) · 가장 최근 인계: [doc/HANDOVER-2026-11-13.md](doc/HANDOVER-2026-11-13.md)
+- [작업 이력](doc/WORKLOG.md) · [최신 인수인계](doc/HANDOVER-2026-12-30.md#drive-handover)
 - 모드 추가·검증·되돌리기 절차: [doc/PROCEDURE.md](doc/PROCEDURE.md)
-- 설치본 추출·백업: [doc/EXPORT-2026-11-10.md](doc/EXPORT-2026-11-10.md)
-- 직접 만든 모드 19개: [doc/README.md](doc/README.md) 의 "직접 만든 모드" 절
+- [11월 10일 설치본 추출 기록](doc/EXPORT-2026-11-10.md)
+- 직접 만든 모드는 [문서 색인](doc/README.md)의 "직접 만든 모드" 절을 참고한다.
 - **문서 색인: [doc/README.md](doc/README.md)** — 먼저 여기를 본다
 
 ## 구성
@@ -19,9 +21,9 @@
 | `doc/` | 기록·문서 (설치 기록 287파일, 사고·수정 기록, 설계·계획) | 추적 |
 | `tools/` | Forge API 조회, 다운로드, 설치·테스트, 검사, 목록 생성, 추출·백업 | 추적 |
 | `src/` | 직접 만든 모드·플러그인 소스 (빌드 결과 `bin`·`obj`는 제외) | 추적 |
-| `downloads/` | 원본 압축 파일 (약 48 GB) | 제외 |
-| `extracted/` | 압축 해제본, 설치 원본 (약 40 GB) | 제외 |
-| `backup/` | 원본 설정·프로필·SVM 프리셋·locale 스냅샷 백업 (프로필 개인 데이터 포함, 약 14 GB) | 제외 |
+| `downloads/` | 원본 압축 파일과 목록 480개를 백업하고 비움 | 제외 |
+| `extracted/` | 압축 해제본 19,595개를 백업하고 비움 | 제외 |
+| `backup/` | 설정·프로필·복귀점과 시험 자료 139,983개를 백업하고 비움 | 제외 |
 
 압축 추출본은 저장소 밖 `E:\Spt_Mods_Export\` 에 쌓는다(git과 무관).
 
